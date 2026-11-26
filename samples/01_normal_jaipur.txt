@@ -1,0 +1,94 @@
+14:21:18 run_started    Goal: Plan a 3-day trip to Jaipur for 2 people under ₹25,000. We love food and 
+history.
+────────────────────────────────────────── Understanding your goal ──────────────────────────────────────────
+14:21:20 llm_call       parse: 402 in / 93 out tokens (1.5s, openai/gpt-oss-120b)
+14:21:20 parsed         3 days in Jaipur for 2, budget 25000.0 INR
+─────────────────────────────────────────────── Making a plan ───────────────────────────────────────────────
+14:21:21 llm_call       plan: 657 in / 272 out tokens (1.0s, openai/gpt-oss-120b)
+14:21:21 plan           First locate Jaipur’s coordinates, then check the short‑term weather to gauge indoor 
+vs outdoor activities, and finally retrieve top food and historical attractions nearby to match the 
+travellers’ interests.
+      1. geocode_city({'name': 'Jaipur, India'})  Get latitude, longitude and timezone for Jaipur to use in 
+later calls.
+      2. get_weather({'lat': '$1.lat', 'lon': '$1.lon', 'days': 3})  Know the weather for the 3‑day stay to 
+plan suitable indoor or outdoor spots.
+      3. find_places({'lat': '$1.lat', 'lon': '$1.lon', 'category': 'food'})  Gather popular dining options 
+that match the travellers’ food interest.
+      4. find_places({'lat': '$1.lat', 'lon': '$1.lon', 'category': 'history'})  Collect notable historical 
+sites and museums for the history‑focused itinerary.
+      then: draft itinerary -> calculate_budget -> revise if over budget
+───────────────────────────────────────────── Running the plan ──────────────────────────────────────────────
+14:21:21 step_start     geocode_city(name=Jaipur, India)
+14:21:22 step_result    Found Jaipur, India at (26.92, 75.79)
+14:21:22 step_start     get_weather(lat=26.91962, lon=75.78781, days=3)
+14:21:23 step_result    Got a 3-day forecast
+14:21:23 step_start     find_places(lat=26.91962, lon=75.78781, category=food)
+14:21:25 step_result    Found 15 food places (via nominatim)
+14:21:25 step_start     find_places(lat=26.91962, lon=75.78781, category=history)
+14:21:30 step_result    Found 13 history places (via nominatim)
+────────────────────────────────────────── Drafting the itinerary ───────────────────────────────────────────
+14:21:34 llm_call       build: 1050 in / 1322 out tokens (3.3s, openai/gpt-oss-120b)
+14:21:34 draft          Drafted 3 days with 15 activities
+──────────────────────────────────────────── Checking the budget ────────────────────────────────────────────
+14:21:34 step_start     calculate_budget(items=17 items, limit=25000.0)
+14:21:34 step_result    Total 19,200 of 25,000
+14:21:34 budget_check   Total 19,200 of 25,000 INR (76.8%)
+14:21:34 FINAL Itinerary ready: 3 days, 19,200 of 25,000 INR (within budget)
+
+Jaipur, India: A three‑day Jaipur itinerary blends iconic historic sites with tasty local eateries, fitting a
+25,000 INR budget for two travelers. Clear skies on days 1‑2 allow outdoor sightseeing, while a partly cloudy
+day 3 includes some indoor options. Costs cover accommodation, transport, entry fees and meals.
+
+Day 1: Royal Highlights (14.1-25.5 C, rain 0%)                                                               
+┌─────────┬─────────────────────────────────────────┬─────────────┬─────────────────────────────────────────┐
+│ Time    │ Activity                                │        Cost │ Why                                     │
+├─────────┼─────────────────────────────────────────┼─────────────┼─────────────────────────────────────────┤
+│ 09:00   │ Hawa Mahal                              │         400 │ Iconic façade and photo spot            │
+│ 11:30   │ City Palace                             │       1,000 │ Explore royal museums and courtyards    │
+│ 13:30   │ Lunch at Chit Chat Restaurant           │       1,000 │ Popular local cuisine                   │
+│ 16:00   │ Transport to hotel                      │           0 │ Rest before evening                     │
+│ 18:30   │ Dinner at Kalyan Rooftop Restaurant     │       1,200 │ Rooftop views and Rajasthani dishes     │
+│         │ Day total                               │       3,600 │                                         │
+└─────────┴─────────────────────────────────────────┴─────────────┴─────────────────────────────────────────┘
+Day 2: Fort and Lakeside (14.9-24.9 C, rain 0%)                                                              
+┌────────┬───────────────────────────────────────────┬───────────┬──────────────────────────────────────────┐
+│ Time   │ Activity                                  │      Cost │ Why                                      │
+├────────┼───────────────────────────────────────────┼───────────┼──────────────────────────────────────────┤
+│ 09:00  │ Amer Palace                               │     1,400 │ Majestic fort with stunning architecture │
+│ 12:00  │ Lunch at Rawat Misthan Bhandar            │       800 │ Famous sweets and snacks                 │
+│ 14:30  │ Lake Palace Viewpoint                     │         0 │ Scenic lakeside photo spot               │
+│ 16:30  │ Coffee break at Half Light Coffee         │       600 │ Relax with quality coffee                │
+│        │ Roasters                                  │           │                                          │
+│ 19:30  │ Dinner at Marky Momos                     │     1,000 │ Casual dinner with diverse menu          │
+│        │ Day total                                 │     3,800 │                                          │
+└────────┴───────────────────────────────────────────┴───────────┴──────────────────────────────────────────┘
+Day 3: Cultural Wrap‑up (13.9-24.7 C, rain 0%)                                                               
+┌─────────┬────────────────────────────────────────┬────────────┬───────────────────────────────────────────┐
+│ Time    │ Activity                               │       Cost │ Why                                       │
+├─────────┼────────────────────────────────────────┼────────────┼───────────────────────────────────────────┤
+│ 09:00   │ Sheesh Mahal                           │          0 │ Intricate mirror work inside the palace   │
+│ 11:30   │ Stepwell Panna Meena                   │          0 │ Unique historic water architecture        │
+│ 13:30   │ Lunch – Street food at local market    │        800 │ Taste authentic Jaipur street fare        │
+│ 15:00   │ Shopping at local market               │          0 │ Buy souvenirs and handicrafts             │
+│ 18:30   │ Dinner at Café BAE                     │      1,000 │ End trip with relaxed café ambience       │
+│         │ Day total                              │      1,800 │                                           │
+└─────────┴────────────────────────────────────────┴────────────┴───────────────────────────────────────────┘
+  Guesthouse (2 nights): 8,000 INR
+  Local transport (auto/rickshaw): 2,000 INR
+
+Total 19,200 / 25,000 INR  {'stay': 8000.0, 'food': 6400.0, 'sightseeing': 2800.0, 'transport': 2000.0, 
+'shopping': 0.0}
+
+Assumptions:
+  - Guesthouse cost estimated at 4,000 INR per night for two people
+  - Local transport budget covers airport‑hotel transfers and daily short rides
+  - Meal costs are average restaurant prices for two persons
+  - Entry fees based on typical rates for 2026
+  - No major festivals affecting prices or crowd levels
+  - All prices are estimates made by the LLM, not live quotes.
+
+5 tool calls, 3 LLM calls (3,796 tokens), 0 recoveries, 0 JSON repairs, 0 revisions, 15.5s, models: 
+openai/gpt-oss-120b
+
+Full run log saved to 
+C:\Users\ASUS\Desktop\kaamdhaam\internassignment\node2\backend\runs\20261126-195118-fe25.json

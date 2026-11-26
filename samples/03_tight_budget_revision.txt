@@ -1,0 +1,127 @@
+14:22:01 run_started    Goal: 3 days in Jaipur for 2 people, total budget ₹7,000. We love history and street 
+food.
+────────────────────────────────────────── Understanding your goal ──────────────────────────────────────────
+14:22:03 llm_call       parse: 401 in / 133 out tokens (1.1s, openai/gpt-oss-120b)
+14:22:03 parsed         3 days in Jaipur for 2, budget 7000.0 INR
+─────────────────────────────────────────────── Making a plan ───────────────────────────────────────────────
+14:22:04 llm_call       plan: 657 in / 312 out tokens (0.9s, openai/gpt-oss-120b)
+14:22:04 plan           First locate Jaipur’s coordinates, then check the short‑term weather to gauge indoor 
+vs outdoor time, and finally retrieve notable food, history and attraction spots that match the travellers’ 
+interests.
+      1. geocode_city({'name': 'Jaipur, India'})  Get latitude, longitude and timezone needed for all further
+queries.
+      2. get_weather({'lat': '$1.lat', 'lon': '$1.lon', 'days': 3})  Know the forecast for the 3‑day stay to 
+balance indoor museum visits with outdoor exploration.
+      3. find_places({'lat': '$1.lat', 'lon': '$1.lon', 'category': 'food'})  Collect top local eateries 
+since food is a key interest.
+      4. find_places({'lat': '$1.lat', 'lon': '$1.lon', 'category': 'history'})  Gather historic sites and 
+monuments that match the history interest.
+      5. find_places({'lat': '$1.lat', 'lon': '$1.lon', 'category': 'attractions'})  Identify popular 
+attractions (including cultural sites) to round out the itinerary.
+      then: draft itinerary -> calculate_budget -> revise if over budget
+───────────────────────────────────────────── Running the plan ──────────────────────────────────────────────
+14:22:04 step_start     geocode_city(name=Jaipur, India)
+14:22:06 step_result    Found Jaipur, India at (26.92, 75.79)
+14:22:06 step_start     get_weather(lat=26.91962, lon=75.78781, days=3)
+14:22:07 step_result    Got a 3-day forecast
+14:22:07 step_start     find_places(lat=26.91962, lon=75.78781, category=food)
+14:22:24 step_result    Found 15 food places (via nominatim)
+14:22:24 step_start     find_places(lat=26.91962, lon=75.78781, category=history)
+14:22:27 step_result    Found 12 history places (via nominatim)
+14:22:27 step_start     find_places(lat=26.91962, lon=75.78781, category=attractions)
+14:22:33 step_result    Found 15 attractions places (via nominatim)
+────────────────────────────────────────── Drafting the itinerary ───────────────────────────────────────────
+14:22:35 llm_call       build: 1195 in / 924 out tokens (2.5s, openai/gpt-oss-120b)
+14:22:35 draft          Drafted 3 days with 15 activities
+──────────────────────────────────────────── Checking the budget ────────────────────────────────────────────
+14:22:35 step_start     calculate_budget(items=17 items, limit=7000.0)
+14:22:35 step_result    Total 10,650 of 7,000
+14:22:35 budget_check   Total 10,650 of 7,000 INR (152.1%)
+14:22:35 over_budget    Over budget by 3,650 INR. Asking the model to revise.
+14:22:41 llm_call       revise-1: 1864 in / 2454 out tokens (5.7s, openai/gpt-oss-120b)
+14:22:41 revised        Revision 1: 9 changes
+      - Guesthouse (2 nights) cost 3000.0 INR
+      + Budget Guesthouse (all 3 nights) cost 1500.0 INR  Switch to a cheaper shared accommodation to halve 
+stay expenses
+      - Local transport cost 800.0 INR
+      + Local transport cost 400.0 INR  Use shared auto‑rickshaws and fewer private taxis
+      - Lunch at Chit Chat Restaurant cost 800.0 INR
+      + Lunch at Chit Chat Restaurant cost 500.0 INR  Choose a modest menu option
+      - Dinner at Kalyan Rooftop Restaurant cost 900.0 INR
+      + Dinner at Kalyan Rooftop Restaurant cost 500.0 INR  Opt for a simpler dinner plate
+      - Lunch at Jas kitchen cost 700.0 INR
+      + Lunch at Jas Kitchen cost 400.0 INR  Select a cheaper meal combo
+      - Dinner at Half Light Coffee Roasters cost 800.0 INR
+      + Dinner at Half Light Coffee Roasters cost 500.0 INR  Order a lighter, lower‑priced dinner
+      - Coffee break at Starbucks cost 500.0 INR
+      + Coffee break at Starbucks cost 200.0 INR  Order a basic coffee and pastry instead of premium items
+      - Dinner at Marky Momos cost 800.0 INR
+      + Dinner at Marky Momos cost 500.0 INR  Choose a budget-friendly dish
+      - Amer Palace entry cost 600.0 INR
+      + Amer Palace entry cost 350.0 INR  Skip optional elephant ride and use discounted entry fee
+14:22:41 step_start     calculate_budget(items=17 items, limit=7000.0)
+14:22:41 step_result    Total 6,600 of 7,000
+14:22:41 budget_check   Total 6,600 of 7,000 INR (94.3%)
+14:22:41 FINAL Itinerary ready: 3 days, 6,600 of 7,000 INR (within budget)
+
+Jaipur, India: A budget-friendly 3‑day Jaipur adventure that still highlights historic sites and tasty local 
+eats, now fitting within a 7,000 INR limit.
+
+Day 1: Royal Heritage on a Budget (14.1-25.5 C, rain 0%)                                                     
+┌────────┬─────────────────────────────────────┬───────────┬────────────────────────────────────────────────┐
+│ Time   │ Activity                            │      Cost │ Why                                            │
+├────────┼─────────────────────────────────────┼───────────┼────────────────────────────────────────────────┤
+│ 09:00  │ Visit Hawa Mahal                    │       300 │ Iconic façade and easy morning visit           │
+│ 11:00  │ Explore City Palace                 │       500 │ Major historic complex with museums            │
+│ 13:30  │ Lunch at Chit Chat Restaurant       │       500 │ Popular local restaurant with a modest         │
+│        │                                     │           │ Rajasthani menu                                │
+│ 15:30  │ Walk through Pink City market       │         0 │ Free cultural immersion                        │
+│ 19:00  │ Dinner at Kalyan Rooftop Restaurant │       500 │ Scenic rooftop views with a budget-friendly    │
+│        │                                     │           │ dinner                                         │
+│        │ Day total                           │     1,800 │                                                │
+└────────┴─────────────────────────────────────┴───────────┴────────────────────────────────────────────────┘
+Day 2: Fortresses & Views (Reduced Fees) (14.9-24.9 C, rain 0%)                                              
+┌────────┬───────────────────────────────────────┬───────────┬──────────────────────────────────────────────┐
+│ Time   │ Activity                              │      Cost │ Why                                          │
+├────────┼───────────────────────────────────────┼───────────┼──────────────────────────────────────────────┤
+│ 08:30  │ Drive to Amer Palace (entry fee only) │       350 │ Famous fort with reduced entry fee, skipping │
+│        │                                       │           │ optional elephant ride                       │
+│ 12:00  │ Lunch at Jas Kitchen                  │       400 │ Hearty local meals near the fort at a lower  │
+│        │                                       │           │ price                                        │
+│ 14:30  │ Visit Nahargarh Fort                  │       300 │ Panoramic city views, low entry fee          │
+│ 17:00  │ Sunset at Sunset Point                │         0 │ Free viewpoint for sunset over Jaipur        │
+│ 19:30  │ Dinner at Half Light Coffee Roasters  │       500 │ Relaxed café atmosphere with a budget dinner │
+│        │ Day total                             │     1,550 │                                              │
+└────────┴───────────────────────────────────────┴───────────┴──────────────────────────────────────────────┘
+Day 3: Culture & Relaxation (13.9-24.7 C, rain 0%)                                                           
+┌────────┬───────────────────────────────────────────┬───────────┬──────────────────────────────────────────┐
+│ Time   │ Activity                                  │      Cost │ Why                                      │
+├────────┼───────────────────────────────────────────┼───────────┼──────────────────────────────────────────┤
+│ 09:00  │ Visit Jantar Mantar                       │       250 │ UNESCO observatory with modest fee       │
+│ 11:30  │ Coffee break at Starbucks                 │       200 │ Convenient spot for a light mid‑morning  │
+│        │                                           │           │ pause                                    │
+│ 13:00  │ Lunch – Street food at local market       │       400 │ Experience authentic Jaipur street       │
+│        │                                           │           │ snacks                                   │
+│ 15:00  │ Explore Jal Mahal (view from the lake     │         0 │ Free scenic spot, no entry               │
+│        │ side)                                     │           │                                          │
+│ 18:00  │ Dinner at Marky Momos                     │       500 │ Casual dinner to end the trip within     │
+│        │                                           │           │ budget                                   │
+│        │ Day total                                 │     1,350 │                                          │
+└────────┴───────────────────────────────────────────┴───────────┴──────────────────────────────────────────┘
+  Budget Guesthouse (all 3 nights): 1,500 INR
+  Local transport (shared autos & taxis): 400 INR
+
+Total 6,600 / 7,000 INR  {'food': 3000.0, 'sightseeing': 1700.0, 'stay': 1500.0, 'transport': 400.0}
+
+Assumptions:
+  - Guesthouse cost reduced by choosing a budget shared room.
+  - Transport cost lowered by using shared auto‑rickshaws instead of private hires.
+  - Meal costs adjusted to reflect cheaper menu items or smaller portions.
+  - Amer Palace entry fee reduced by skipping optional elephant ride.
+  - All prices are estimates made by the LLM, not live quotes.
+
+7 tool calls, 4 LLM calls (7,940 tokens), 0 recoveries, 0 JSON repairs, 1 revisions, 39.6s, models: 
+openai/gpt-oss-120b
+
+Full run log saved to 
+C:\Users\ASUS\Desktop\kaamdhaam\internassignment\node2\backend\runs\20261126-195201-3eee.json

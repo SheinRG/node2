@@ -1,0 +1,1783 @@
+{
+  "run_id": "20261126-195118-fe25",
+  "goal": "Plan a 3-day trip to Jaipur for 2 people under ₹25,000. We love food and history.",
+  "inject_failure": null,
+  "model": "openai/gpt-oss-120b",
+  "result": {
+    "run_id": "20261126-195118-fe25",
+    "status": "complete",
+    "question": null,
+    "error": null,
+    "trip": {
+      "city": "Jaipur",
+      "country": "India",
+      "days": 3,
+      "people": 2,
+      "budget": 25000.0,
+      "currency": "INR",
+      "interests": [
+        "food",
+        "history"
+      ],
+      "lat": 26.91962,
+      "lon": 75.78781
+    },
+    "summary": "A three‑day Jaipur itinerary blends iconic historic sites with tasty local eateries, fitting a 25,000 INR budget for two travelers. Clear skies on days 1‑2 allow outdoor sightseeing, while a partly cloudy day 3 includes some indoor options. Costs cover accommodation, transport, entry fees and meals.",
+    "days": [
+      {
+        "day": 1,
+        "date": "2026-11-26",
+        "theme": "Royal Highlights",
+        "weather": {
+          "max": 25.5,
+          "min": 14.1,
+          "rain_chance": 0,
+          "code": 0,
+          "description": "clear sky",
+          "note": "Clear sky, perfect for visiting open‑air monuments"
+        },
+        "activities": [
+          {
+            "time": "09:00",
+            "name": "Hawa Mahal",
+            "type": "sightseeing",
+            "place_id": "p16",
+            "lat": 26.92393,
+            "lon": 75.82687,
+            "cost": 400.0,
+            "why": "Iconic façade and photo spot"
+          },
+          {
+            "time": "11:30",
+            "name": "City Palace",
+            "type": "sightseeing",
+            "place_id": "p18",
+            "lat": 26.92621,
+            "lon": 75.82383,
+            "cost": 1000.0,
+            "why": "Explore royal museums and courtyards"
+          },
+          {
+            "time": "13:30",
+            "name": "Lunch at Chit Chat Restaurant",
+            "type": "food",
+            "place_id": "p1",
+            "lat": 26.92474,
+            "lon": 75.78959,
+            "cost": 1000.0,
+            "why": "Popular local cuisine"
+          },
+          {
+            "time": "16:00",
+            "name": "Transport to hotel",
+            "type": "transport",
+            "place_id": null,
+            "lat": null,
+            "lon": null,
+            "cost": 0.0,
+            "why": "Rest before evening"
+          },
+          {
+            "time": "18:30",
+            "name": "Dinner at Kalyan Rooftop Restaurant",
+            "type": "food",
+            "place_id": "p2",
+            "lat": 26.9162,
+            "lon": 75.79587,
+            "cost": 1200.0,
+            "why": "Rooftop views and Rajasthani dishes"
+          }
+        ],
+        "day_total": 3600.0
+      },
+      {
+        "day": 2,
+        "date": "2026-11-27",
+        "theme": "Fort and Lakeside",
+        "weather": {
+          "max": 24.9,
+          "min": 14.9,
+          "rain_chance": 0,
+          "code": 0,
+          "description": "clear sky",
+          "note": "Clear sky, ideal for outdoor forts and viewpoints"
+        },
+        "activities": [
+          {
+            "time": "09:00",
+            "name": "Amer Palace",
+            "type": "sightseeing",
+            "place_id": "p28",
+            "lat": 26.98594,
+            "lon": 75.85371,
+            "cost": 1400.0,
+            "why": "Majestic fort with stunning architecture"
+          },
+          {
+            "time": "12:00",
+            "name": "Lunch at Rawat Misthan Bhandar",
+            "type": "food",
+            "place_id": "p4",
+            "lat": 26.92111,
+            "lon": 75.79659,
+            "cost": 800.0,
+            "why": "Famous sweets and snacks"
+          },
+          {
+            "time": "14:30",
+            "name": "Lake Palace Viewpoint",
+            "type": "sightseeing",
+            "place_id": "p26",
+            "lat": 26.95561,
+            "lon": 75.84327,
+            "cost": 0.0,
+            "why": "Scenic lakeside photo spot"
+          },
+          {
+            "time": "16:30",
+            "name": "Coffee break at Half Light Coffee Roasters",
+            "type": "food",
+            "place_id": "p7",
+            "lat": 26.90739,
+            "lon": 75.79541,
+            "cost": 600.0,
+            "why": "Relax with quality coffee"
+          },
+          {
+            "time": "19:30",
+            "name": "Dinner at Marky Momos",
+            "type": "food",
+            "place_id": "p10",
+            "lat": 26.92635,
+            "lon": 75.82764,
+            "cost": 1000.0,
+            "why": "Casual dinner with diverse menu"
+          }
+        ],
+        "day_total": 3800.0
+      },
+      {
+        "day": 3,
+        "date": "2026-11-28",
+        "theme": "Cultural Wrap‑up",
+        "weather": {
+          "max": 24.7,
+          "min": 13.9,
+          "rain_chance": 0,
+          "code": 2,
+          "description": "partly cloudy",
+          "note": "Partly cloudy, mix of indoor and brief outdoor visits"
+        },
+        "activities": [
+          {
+            "time": "09:00",
+            "name": "Sheesh Mahal",
+            "type": "sightseeing",
+            "place_id": "p21",
+            "lat": 26.98547,
+            "lon": 75.85009,
+            "cost": 0.0,
+            "why": "Intricate mirror work inside the palace"
+          },
+          {
+            "time": "11:30",
+            "name": "Stepwell Panna Meena",
+            "type": "sightseeing",
+            "place_id": "p20",
+            "lat": 26.99121,
+            "lon": 75.85123,
+            "cost": 0.0,
+            "why": "Unique historic water architecture"
+          },
+          {
+            "time": "13:30",
+            "name": "Lunch – Street food at local market",
+            "type": "food",
+            "place_id": null,
+            "lat": null,
+            "lon": null,
+            "cost": 800.0,
+            "why": "Taste authentic Jaipur street fare"
+          },
+          {
+            "time": "15:00",
+            "name": "Shopping at local market",
+            "type": "shopping",
+            "place_id": null,
+            "lat": null,
+            "lon": null,
+            "cost": 0.0,
+            "why": "Buy souvenirs and handicrafts"
+          },
+          {
+            "time": "18:30",
+            "name": "Dinner at Café BAE",
+            "type": "food",
+            "place_id": "p9",
+            "lat": 26.89979,
+            "lon": 75.79295,
+            "cost": 1000.0,
+            "why": "End trip with relaxed café ambience"
+          }
+        ],
+        "day_total": 1800.0
+      }
+    ],
+    "trip_costs": [
+      {
+        "label": "Guesthouse (2 nights)",
+        "category": "stay",
+        "cost": 8000.0
+      },
+      {
+        "label": "Local transport (auto/rickshaw)",
+        "category": "transport",
+        "cost": 2000.0
+      }
+    ],
+    "budget": {
+      "total": 19200.0,
+      "limit": 25000.0,
+      "currency": "INR",
+      "by_category": {
+        "stay": 8000.0,
+        "food": 6400.0,
+        "sightseeing": 2800.0,
+        "transport": 2000.0,
+        "shopping": 0.0
+      },
+      "within_budget": true,
+      "percent_used": 76.8
+    },
+    "revisions": [],
+    "issues": [],
+    "assumptions": [
+      "Guesthouse cost estimated at 4,000 INR per night for two people",
+      "Local transport budget covers airport‑hotel transfers and daily short rides",
+      "Meal costs are average restaurant prices for two persons",
+      "Entry fees based on typical rates for 2026",
+      "No major festivals affecting prices or crowd levels",
+      "All prices are estimates made by the LLM, not live quotes."
+    ],
+    "places": [
+      {
+        "name": "Chit Chat Restaurant",
+        "type": "restaurant",
+        "lat": 26.92474,
+        "lon": 75.78959,
+        "distance_km": 0.6,
+        "notable": false,
+        "cuisine": "indian",
+        "id": "p1",
+        "category": "food"
+      },
+      {
+        "name": "Kalyan Rooftop Restaurant",
+        "type": "restaurant",
+        "lat": 26.9162,
+        "lon": 75.79587,
+        "distance_km": 0.9,
+        "notable": false,
+        "cuisine": "italian_pizza;crepe;noodles;asian;pancake;italian;sandwich;curry;ice_cream;local;mediterranean;chinese;tea;fine_dining;pizza;pasta;indian",
+        "id": "p2",
+        "category": "food"
+      },
+      {
+        "name": "Charis cafe",
+        "type": "cafe",
+        "lat": 26.91328,
+        "lon": 75.79408,
+        "distance_km": 0.9,
+        "notable": false,
+        "cuisine": "breakfast;indian",
+        "id": "p3",
+        "category": "food"
+      },
+      {
+        "name": "Rawat Misthan Bhandar",
+        "type": "cafe",
+        "lat": 26.92111,
+        "lon": 75.79659,
+        "distance_km": 0.9,
+        "notable": false,
+        "id": "p4",
+        "category": "food"
+      },
+      {
+        "name": "Starbucks",
+        "type": "cafe",
+        "lat": 26.91086,
+        "lon": 75.79526,
+        "distance_km": 1.2,
+        "notable": false,
+        "cuisine": "coffee_shop;coffee",
+        "id": "p5",
+        "category": "food"
+      },
+      {
+        "name": "Jas kitchen",
+        "type": "restaurant",
+        "lat": 26.92809,
+        "lon": 75.79707,
+        "distance_km": 1.3,
+        "notable": false,
+        "id": "p6",
+        "category": "food"
+      },
+      {
+        "name": "Half Light Coffee Roasters",
+        "type": "cafe",
+        "lat": 26.90739,
+        "lon": 75.79541,
+        "distance_km": 1.6,
+        "notable": false,
+        "cuisine": "american;coffee_shop;international",
+        "id": "p7",
+        "category": "food"
+      },
+      {
+        "name": "Cafe Coffee Day",
+        "type": "cafe",
+        "lat": 26.90607,
+        "lon": 75.79705,
+        "distance_km": 1.8,
+        "notable": false,
+        "cuisine": "coffee_shop",
+        "id": "p8",
+        "category": "food"
+      },
+      {
+        "name": "Café BAE",
+        "type": "cafe",
+        "lat": 26.89979,
+        "lon": 75.79295,
+        "distance_km": 2.3,
+        "notable": false,
+        "id": "p9",
+        "category": "food"
+      },
+      {
+        "name": "Marky Momos",
+        "type": "restaurant",
+        "lat": 26.92635,
+        "lon": 75.82764,
+        "distance_km": 4.0,
+        "notable": false,
+        "cuisine": "chinese",
+        "id": "p10",
+        "category": "food"
+      },
+      {
+        "name": "Hotel Marc Inn",
+        "type": "restaurant",
+        "lat": 26.91101,
+        "lon": 75.74217,
+        "distance_km": 4.6,
+        "notable": false,
+        "id": "p11",
+        "category": "food"
+      },
+      {
+        "name": "Coffee America",
+        "type": "cafe",
+        "lat": 26.86138,
+        "lon": 75.77354,
+        "distance_km": 6.6,
+        "notable": false,
+        "cuisine": "coffee_shop;pizza;italian;chinese;regional",
+        "id": "p12",
+        "category": "food"
+      },
+      {
+        "name": "Mehfil e Chaii",
+        "type": "cafe",
+        "lat": 26.90963,
+        "lon": 75.71801,
+        "distance_km": 7.0,
+        "notable": false,
+        "cuisine": "pizza;coffee_shop;burger;chinese;sandwich;indian;ice_cream;noodle;fries;tea;breakfast",
+        "id": "p13",
+        "category": "food"
+      },
+      {
+        "name": "SRASH CAFE",
+        "type": "cafe",
+        "lat": 26.98249,
+        "lon": 75.7396,
+        "distance_km": 8.5,
+        "notable": false,
+        "id": "p14",
+        "category": "food"
+      },
+      {
+        "name": "BTS Burger To Shakei",
+        "type": "cafe",
+        "lat": 26.84168,
+        "lon": 75.77005,
+        "distance_km": 8.8,
+        "notable": false,
+        "cuisine": "burger;fries",
+        "id": "p15",
+        "category": "food"
+      },
+      {
+        "name": "Hawa Mahal",
+        "type": "attraction",
+        "lat": 26.92393,
+        "lon": 75.82687,
+        "distance_km": 3.9,
+        "notable": true,
+        "id": "p16",
+        "category": "history"
+      },
+      {
+        "name": "Lake Palace",
+        "type": "attraction",
+        "lat": 26.95347,
+        "lon": 75.84613,
+        "distance_km": 6.9,
+        "notable": true,
+        "id": "p17",
+        "category": "history"
+      },
+      {
+        "name": "City Palace",
+        "type": "attraction",
+        "lat": 26.92621,
+        "lon": 75.82383,
+        "distance_km": 3.6,
+        "notable": true,
+        "id": "p18",
+        "category": "history"
+      },
+      {
+        "name": "Royal Gaitor",
+        "type": "monument",
+        "lat": 26.94298,
+        "lon": 75.82465,
+        "distance_km": 4.5,
+        "notable": true,
+        "id": "p19",
+        "category": "history"
+      },
+      {
+        "name": "Stepwell Panna Meena",
+        "type": "monument",
+        "lat": 26.99121,
+        "lon": 75.85123,
+        "distance_km": 10.1,
+        "notable": true,
+        "id": "p20",
+        "category": "history"
+      },
+      {
+        "name": "Sheesh Mahal",
+        "type": "monument",
+        "lat": 26.98547,
+        "lon": 75.85009,
+        "distance_km": 9.6,
+        "notable": false,
+        "id": "p21",
+        "category": "history"
+      },
+      {
+        "name": "Shaheed Smarak",
+        "type": "memorial",
+        "lat": 26.9174,
+        "lon": 75.80178,
+        "distance_km": 1.4,
+        "notable": false,
+        "id": "p22",
+        "category": "history"
+      },
+      {
+        "name": "Paanch Batti",
+        "type": "monument",
+        "lat": 26.91625,
+        "lon": 75.80986,
+        "distance_km": 2.2,
+        "notable": false,
+        "id": "p23",
+        "category": "history"
+      },
+      {
+        "name": "Police Shahid Smarak",
+        "type": "memorial",
+        "lat": 26.8989,
+        "lon": 75.81621,
+        "distance_km": 3.6,
+        "notable": false,
+        "id": "p24",
+        "category": "history"
+      },
+      {
+        "name": "Suraj Pol Gate",
+        "type": "monument",
+        "lat": 26.91914,
+        "lon": 75.84491,
+        "distance_km": 5.7,
+        "notable": false,
+        "id": "p25",
+        "category": "history"
+      },
+      {
+        "name": "Lake Palace Viewpoint , JAIPUR",
+        "type": "viewpoint",
+        "lat": 26.95561,
+        "lon": 75.84327,
+        "distance_km": 6.8,
+        "notable": false,
+        "id": "p26",
+        "category": "history"
+      },
+      {
+        "name": "Ganesh Pol",
+        "type": "monument",
+        "lat": 26.98609,
+        "lon": 75.85059,
+        "distance_km": 9.7,
+        "notable": false,
+        "id": "p27",
+        "category": "history"
+      },
+      {
+        "name": "Amer Palace",
+        "type": "attraction",
+        "lat": 26.98594,
+        "lon": 75.85371,
+        "distance_km": 9.9,
+        "notable": false,
+        "id": "p28",
+        "category": "history"
+      }
+    ],
+    "stats": {
+      "models": [
+        "openai/gpt-oss-120b"
+      ],
+      "llm_calls": 3,
+      "tokens": 3796,
+      "tool_calls": 5,
+      "recoveries": 0,
+      "json_repairs": 0,
+      "revisions": 0,
+      "duration_s": 15.5
+    }
+  },
+  "events": [
+    {
+      "type": "run_started",
+      "message": "Goal: Plan a 3-day trip to Jaipur for 2 people under ₹25,000. We love food and history.",
+      "data": {
+        "goal": "Plan a 3-day trip to Jaipur for 2 people under ₹25,000. We love food and history.",
+        "run_id": "20261126-195118-fe25",
+        "model": "openai/gpt-oss-120b",
+        "inject_failure": null
+      },
+      "timestamp": "2026-11-26T14:21:18.757+00:00"
+    },
+    {
+      "type": "phase",
+      "message": "Understanding your goal",
+      "data": {
+        "phase": "parse"
+      },
+      "timestamp": "2026-11-26T14:21:18.766+00:00"
+    },
+    {
+      "type": "llm_call",
+      "message": "parse: 402 in / 93 out tokens (1.5s, openai/gpt-oss-120b)",
+      "data": {
+        "label": "parse",
+        "model": "openai/gpt-oss-120b",
+        "prompt_tokens": 402,
+        "completion_tokens": 93,
+        "ms": 1522
+      },
+      "timestamp": "2026-11-26T14:21:20.292+00:00"
+    },
+    {
+      "type": "parsed",
+      "message": "3 days in Jaipur for 2, budget 25000.0 INR",
+      "data": {
+        "trip": {
+          "city": "Jaipur",
+          "country": "India",
+          "days": 3,
+          "people": 2,
+          "budget": 25000.0,
+          "currency": "INR",
+          "interests": [
+            "food",
+            "history"
+          ],
+          "assumptions": [],
+          "clarification_question": null
+        }
+      },
+      "timestamp": "2026-11-26T14:21:20.293+00:00"
+    },
+    {
+      "type": "phase",
+      "message": "Making a plan",
+      "data": {
+        "phase": "plan"
+      },
+      "timestamp": "2026-11-26T14:21:20.295+00:00"
+    },
+    {
+      "type": "llm_call",
+      "message": "plan: 657 in / 272 out tokens (1.0s, openai/gpt-oss-120b)",
+      "data": {
+        "label": "plan",
+        "model": "openai/gpt-oss-120b",
+        "prompt_tokens": 657,
+        "completion_tokens": 272,
+        "ms": 950
+      },
+      "timestamp": "2026-11-26T14:21:21.246+00:00"
+    },
+    {
+      "type": "plan",
+      "message": "First locate Jaipur’s coordinates, then check the short‑term weather to gauge indoor vs outdoor activities, and finally retrieve top food and historical attractions nearby to match the travellers’ interests.",
+      "data": {
+        "approach": "First locate Jaipur’s coordinates, then check the short‑term weather to gauge indoor vs outdoor activities, and finally retrieve top food and historical attractions nearby to match the travellers’ interests.",
+        "steps": [
+          {
+            "id": 1,
+            "tool": "geocode_city",
+            "args": {
+              "name": "Jaipur, India"
+            },
+            "why": "Get latitude, longitude and timezone for Jaipur to use in later calls."
+          },
+          {
+            "id": 2,
+            "tool": "get_weather",
+            "args": {
+              "lat": "$1.lat",
+              "lon": "$1.lon",
+              "days": 3
+            },
+            "why": "Know the weather for the 3‑day stay to plan suitable indoor or outdoor spots."
+          },
+          {
+            "id": 3,
+            "tool": "find_places",
+            "args": {
+              "lat": "$1.lat",
+              "lon": "$1.lon",
+              "category": "food"
+            },
+            "why": "Gather popular dining options that match the travellers’ food interest."
+          },
+          {
+            "id": 4,
+            "tool": "find_places",
+            "args": {
+              "lat": "$1.lat",
+              "lon": "$1.lon",
+              "category": "history"
+            },
+            "why": "Collect notable historical sites and museums for the history‑focused itinerary."
+          }
+        ]
+      },
+      "timestamp": "2026-11-26T14:21:21.248+00:00"
+    },
+    {
+      "type": "phase",
+      "message": "Running the plan",
+      "data": {
+        "phase": "execute"
+      },
+      "timestamp": "2026-11-26T14:21:21.258+00:00"
+    },
+    {
+      "type": "step_start",
+      "message": "geocode_city(name=Jaipur, India)",
+      "data": {
+        "step_id": 1,
+        "tool": "geocode_city",
+        "args": {
+          "name": "Jaipur, India"
+        },
+        "why": "Get latitude, longitude and timezone for Jaipur to use in later calls.",
+        "attempt": 0
+      },
+      "timestamp": "2026-11-26T14:21:21.259+00:00"
+    },
+    {
+      "type": "step_result",
+      "message": "Found Jaipur, India at (26.92, 75.79)",
+      "data": {
+        "step_id": 1,
+        "tool": "geocode_city",
+        "ok": true,
+        "attempt": 0,
+        "ms": 1479,
+        "result": {
+          "name": "Jaipur",
+          "country": "India",
+          "region": "Rajasthan",
+          "lat": 26.91962,
+          "lon": 75.78781,
+          "timezone": "Asia/Kolkata",
+          "population": 3046163
+        },
+        "error": null
+      },
+      "timestamp": "2026-11-26T14:21:22.739+00:00"
+    },
+    {
+      "type": "step_start",
+      "message": "get_weather(lat=26.91962, lon=75.78781, days=3)",
+      "data": {
+        "step_id": 2,
+        "tool": "get_weather",
+        "args": {
+          "lat": 26.91962,
+          "lon": 75.78781,
+          "days": 3
+        },
+        "why": "Know the weather for the 3‑day stay to plan suitable indoor or outdoor spots.",
+        "attempt": 0
+      },
+      "timestamp": "2026-11-26T14:21:22.741+00:00"
+    },
+    {
+      "type": "step_result",
+      "message": "Got a 3-day forecast",
+      "data": {
+        "step_id": 2,
+        "tool": "get_weather",
+        "ok": true,
+        "attempt": 0,
+        "ms": 917,
+        "result": {
+          "unit": "celsius",
+          "forecast": [
+            {
+              "day": 1,
+              "date": "2026-11-26",
+              "max": 25.5,
+              "min": 14.1,
+              "rain_chance": 0,
+              "code": 0,
+              "description": "clear sky"
+            },
+            {
+              "day": 2,
+              "date": "2026-11-27",
+              "max": 24.9,
+              "min": 14.9,
+              "rain_chance": 0,
+              "code": 0,
+              "description": "clear sky"
+            },
+            {
+              "day": 3,
+              "date": "2026-11-28",
+              "max": 24.7,
+              "min": 13.9,
+              "rain_chance": 0,
+              "code": 2,
+              "description": "partly cloudy"
+            }
+          ]
+        },
+        "error": null
+      },
+      "timestamp": "2026-11-26T14:21:23.660+00:00"
+    },
+    {
+      "type": "step_start",
+      "message": "find_places(lat=26.91962, lon=75.78781, category=food)",
+      "data": {
+        "step_id": 3,
+        "tool": "find_places",
+        "args": {
+          "lat": 26.91962,
+          "lon": 75.78781,
+          "category": "food"
+        },
+        "why": "Gather popular dining options that match the travellers’ food interest.",
+        "attempt": 0
+      },
+      "timestamp": "2026-11-26T14:21:23.661+00:00"
+    },
+    {
+      "type": "step_result",
+      "message": "Found 15 food places (via nominatim)",
+      "data": {
+        "step_id": 3,
+        "tool": "find_places",
+        "ok": true,
+        "attempt": 0,
+        "ms": 2312,
+        "result": {
+          "category": "food",
+          "source": "nominatim",
+          "count": 15,
+          "places": [
+            {
+              "name": "Chit Chat Restaurant",
+              "type": "restaurant",
+              "lat": 26.92474,
+              "lon": 75.78959,
+              "distance_km": 0.6,
+              "notable": false,
+              "cuisine": "indian"
+            },
+            {
+              "name": "Kalyan Rooftop Restaurant",
+              "type": "restaurant",
+              "lat": 26.9162,
+              "lon": 75.79587,
+              "distance_km": 0.9,
+              "notable": false,
+              "cuisine": "italian_pizza;crepe;noodles;asian;pancake;italian;sandwich;curry;ice_cream;local;mediterranean;chinese;tea;fine_dining;pizza;pasta;indian"
+            },
+            {
+              "name": "Charis cafe",
+              "type": "cafe",
+              "lat": 26.91328,
+              "lon": 75.79408,
+              "distance_km": 0.9,
+              "notable": false,
+              "cuisine": "breakfast;indian"
+            },
+            {
+              "name": "Rawat Misthan Bhandar",
+              "type": "cafe",
+              "lat": 26.92111,
+              "lon": 75.79659,
+              "distance_km": 0.9,
+              "notable": false
+            },
+            {
+              "name": "Starbucks",
+              "type": "cafe",
+              "lat": 26.91086,
+              "lon": 75.79526,
+              "distance_km": 1.2,
+              "notable": false,
+              "cuisine": "coffee_shop;coffee"
+            },
+            {
+              "name": "Jas kitchen",
+              "type": "restaurant",
+              "lat": 26.92809,
+              "lon": 75.79707,
+              "distance_km": 1.3,
+              "notable": false
+            },
+            {
+              "name": "Half Light Coffee Roasters",
+              "type": "cafe",
+              "lat": 26.90739,
+              "lon": 75.79541,
+              "distance_km": 1.6,
+              "notable": false,
+              "cuisine": "american;coffee_shop;international"
+            },
+            {
+              "name": "Cafe Coffee Day",
+              "type": "cafe",
+              "lat": 26.90607,
+              "lon": 75.79705,
+              "distance_km": 1.8,
+              "notable": false,
+              "cuisine": "coffee_shop"
+            },
+            {
+              "name": "Café BAE",
+              "type": "cafe",
+              "lat": 26.89979,
+              "lon": 75.79295,
+              "distance_km": 2.3,
+              "notable": false
+            },
+            {
+              "name": "Marky Momos",
+              "type": "restaurant",
+              "lat": 26.92635,
+              "lon": 75.82764,
+              "distance_km": 4.0,
+              "notable": false,
+              "cuisine": "chinese"
+            },
+            {
+              "name": "Hotel Marc Inn",
+              "type": "restaurant",
+              "lat": 26.91101,
+              "lon": 75.74217,
+              "distance_km": 4.6,
+              "notable": false
+            },
+            {
+              "name": "Coffee America",
+              "type": "cafe",
+              "lat": 26.86138,
+              "lon": 75.77354,
+              "distance_km": 6.6,
+              "notable": false,
+              "cuisine": "coffee_shop;pizza;italian;chinese;regional"
+            },
+            {
+              "name": "Mehfil e Chaii",
+              "type": "cafe",
+              "lat": 26.90963,
+              "lon": 75.71801,
+              "distance_km": 7.0,
+              "notable": false,
+              "cuisine": "pizza;coffee_shop;burger;chinese;sandwich;indian;ice_cream;noodle;fries;tea;breakfast"
+            },
+            {
+              "name": "SRASH CAFE",
+              "type": "cafe",
+              "lat": 26.98249,
+              "lon": 75.7396,
+              "distance_km": 8.5,
+              "notable": false
+            },
+            {
+              "name": "BTS Burger To Shakei",
+              "type": "cafe",
+              "lat": 26.84168,
+              "lon": 75.77005,
+              "distance_km": 8.8,
+              "notable": false,
+              "cuisine": "burger;fries"
+            }
+          ],
+          "note": "Overpass failed (HTTPStatusError); used Nominatim instead."
+        },
+        "error": null
+      },
+      "timestamp": "2026-11-26T14:21:25.975+00:00"
+    },
+    {
+      "type": "step_start",
+      "message": "find_places(lat=26.91962, lon=75.78781, category=history)",
+      "data": {
+        "step_id": 4,
+        "tool": "find_places",
+        "args": {
+          "lat": 26.91962,
+          "lon": 75.78781,
+          "category": "history"
+        },
+        "why": "Collect notable historical sites and museums for the history‑focused itinerary.",
+        "attempt": 0
+      },
+      "timestamp": "2026-11-26T14:21:25.976+00:00"
+    },
+    {
+      "type": "step_result",
+      "message": "Found 13 history places (via nominatim)",
+      "data": {
+        "step_id": 4,
+        "tool": "find_places",
+        "ok": true,
+        "attempt": 0,
+        "ms": 4945,
+        "result": {
+          "category": "history",
+          "source": "nominatim",
+          "count": 13,
+          "places": [
+            {
+              "name": "Hawa Mahal",
+              "type": "attraction",
+              "lat": 26.92393,
+              "lon": 75.82687,
+              "distance_km": 3.9,
+              "notable": true
+            },
+            {
+              "name": "Lake Palace",
+              "type": "attraction",
+              "lat": 26.95347,
+              "lon": 75.84613,
+              "distance_km": 6.9,
+              "notable": true
+            },
+            {
+              "name": "City Palace",
+              "type": "attraction",
+              "lat": 26.92621,
+              "lon": 75.82383,
+              "distance_km": 3.6,
+              "notable": true
+            },
+            {
+              "name": "Royal Gaitor",
+              "type": "monument",
+              "lat": 26.94298,
+              "lon": 75.82465,
+              "distance_km": 4.5,
+              "notable": true
+            },
+            {
+              "name": "Stepwell Panna Meena",
+              "type": "monument",
+              "lat": 26.99121,
+              "lon": 75.85123,
+              "distance_km": 10.1,
+              "notable": true
+            },
+            {
+              "name": "Sheesh Mahal",
+              "type": "monument",
+              "lat": 26.98547,
+              "lon": 75.85009,
+              "distance_km": 9.6,
+              "notable": false
+            },
+            {
+              "name": "Shaheed Smarak",
+              "type": "memorial",
+              "lat": 26.9174,
+              "lon": 75.80178,
+              "distance_km": 1.4,
+              "notable": false
+            },
+            {
+              "name": "Paanch Batti",
+              "type": "monument",
+              "lat": 26.91625,
+              "lon": 75.80986,
+              "distance_km": 2.2,
+              "notable": false
+            },
+            {
+              "name": "Police Shahid Smarak",
+              "type": "memorial",
+              "lat": 26.8989,
+              "lon": 75.81621,
+              "distance_km": 3.6,
+              "notable": false
+            },
+            {
+              "name": "Suraj Pol Gate",
+              "type": "monument",
+              "lat": 26.91914,
+              "lon": 75.84491,
+              "distance_km": 5.7,
+              "notable": false
+            },
+            {
+              "name": "Lake Palace Viewpoint , JAIPUR",
+              "type": "viewpoint",
+              "lat": 26.95561,
+              "lon": 75.84327,
+              "distance_km": 6.8,
+              "notable": false
+            },
+            {
+              "name": "Ganesh Pol",
+              "type": "monument",
+              "lat": 26.98609,
+              "lon": 75.85059,
+              "distance_km": 9.7,
+              "notable": false
+            },
+            {
+              "name": "Amer Palace",
+              "type": "attraction",
+              "lat": 26.98594,
+              "lon": 75.85371,
+              "distance_km": 9.9,
+              "notable": false
+            }
+          ],
+          "note": "Overpass failed recently, skipped it; used Nominatim instead."
+        },
+        "error": null
+      },
+      "timestamp": "2026-11-26T14:21:30.923+00:00"
+    },
+    {
+      "type": "phase",
+      "message": "Drafting the itinerary",
+      "data": {
+        "phase": "build"
+      },
+      "timestamp": "2026-11-26T14:21:30.924+00:00"
+    },
+    {
+      "type": "llm_call",
+      "message": "build: 1050 in / 1322 out tokens (3.3s, openai/gpt-oss-120b)",
+      "data": {
+        "label": "build",
+        "model": "openai/gpt-oss-120b",
+        "prompt_tokens": 1050,
+        "completion_tokens": 1322,
+        "ms": 3349
+      },
+      "timestamp": "2026-11-26T14:21:34.275+00:00"
+    },
+    {
+      "type": "draft",
+      "message": "Drafted 3 days with 15 activities",
+      "data": {
+        "summary": "A three‑day Jaipur itinerary blends iconic historic sites with tasty local eateries, fitting a 25,000 INR budget for two travelers. Clear skies on days 1‑2 allow outdoor sightseeing, while a partly cloudy day 3 includes some indoor options. Costs cover accommodation, transport, entry fees and meals.",
+        "days": 3,
+        "activities": 15
+      },
+      "timestamp": "2026-11-26T14:21:34.277+00:00"
+    },
+    {
+      "type": "phase",
+      "message": "Checking the budget",
+      "data": {
+        "phase": "check"
+      },
+      "timestamp": "2026-11-26T14:21:34.279+00:00"
+    },
+    {
+      "type": "step_start",
+      "message": "calculate_budget(items=17 items, limit=25000.0)",
+      "data": {
+        "step_id": "check-0",
+        "tool": "calculate_budget",
+        "args": {
+          "items": "17 items",
+          "limit": 25000.0
+        },
+        "why": "Add up all costs with the calculator tool",
+        "attempt": 0
+      },
+      "timestamp": "2026-11-26T14:21:34.280+00:00"
+    },
+    {
+      "type": "step_result",
+      "message": "Total 19,200 of 25,000",
+      "data": {
+        "step_id": "check-0",
+        "tool": "calculate_budget",
+        "ok": true,
+        "attempt": 0,
+        "ms": 0,
+        "result": {
+          "total": 19200.0,
+          "by_category": {
+            "stay": 8000.0,
+            "food": 6400.0,
+            "sightseeing": 2800.0,
+            "transport": 2000.0,
+            "shopping": 0.0
+          },
+          "by_day": {
+            "1": 3600.0,
+            "2": 3800.0,
+            "3": 1800.0,
+            "trip": 10000.0
+          },
+          "item_count": 17,
+          "limit": 25000.0,
+          "within_budget": true,
+          "remaining": 5800.0,
+          "percent_used": 76.8
+        },
+        "error": null
+      },
+      "timestamp": "2026-11-26T14:21:34.282+00:00"
+    },
+    {
+      "type": "budget_check",
+      "message": "Total 19,200 of 25,000 INR (76.8%)",
+      "data": {
+        "round": 0,
+        "currency": "INR",
+        "total": 19200.0,
+        "by_category": {
+          "stay": 8000.0,
+          "food": 6400.0,
+          "sightseeing": 2800.0,
+          "transport": 2000.0,
+          "shopping": 0.0
+        },
+        "by_day": {
+          "1": 3600.0,
+          "2": 3800.0,
+          "3": 1800.0,
+          "trip": 10000.0
+        },
+        "item_count": 17,
+        "limit": 25000.0,
+        "within_budget": true,
+        "remaining": 5800.0,
+        "percent_used": 76.8
+      },
+      "timestamp": "2026-11-26T14:21:34.283+00:00"
+    },
+    {
+      "type": "final",
+      "message": "Itinerary ready: 3 days, 19,200 of 25,000 INR (within budget)",
+      "data": {
+        "run_id": "20261126-195118-fe25",
+        "status": "complete",
+        "question": null,
+        "error": null,
+        "trip": {
+          "city": "Jaipur",
+          "country": "India",
+          "days": 3,
+          "people": 2,
+          "budget": 25000.0,
+          "currency": "INR",
+          "interests": [
+            "food",
+            "history"
+          ],
+          "lat": 26.91962,
+          "lon": 75.78781
+        },
+        "summary": "A three‑day Jaipur itinerary blends iconic historic sites with tasty local eateries, fitting a 25,000 INR budget for two travelers. Clear skies on days 1‑2 allow outdoor sightseeing, while a partly cloudy day 3 includes some indoor options. Costs cover accommodation, transport, entry fees and meals.",
+        "days": [
+          {
+            "day": 1,
+            "date": "2026-11-26",
+            "theme": "Royal Highlights",
+            "weather": {
+              "max": 25.5,
+              "min": 14.1,
+              "rain_chance": 0,
+              "code": 0,
+              "description": "clear sky",
+              "note": "Clear sky, perfect for visiting open‑air monuments"
+            },
+            "activities": [
+              {
+                "time": "09:00",
+                "name": "Hawa Mahal",
+                "type": "sightseeing",
+                "place_id": "p16",
+                "lat": 26.92393,
+                "lon": 75.82687,
+                "cost": 400.0,
+                "why": "Iconic façade and photo spot"
+              },
+              {
+                "time": "11:30",
+                "name": "City Palace",
+                "type": "sightseeing",
+                "place_id": "p18",
+                "lat": 26.92621,
+                "lon": 75.82383,
+                "cost": 1000.0,
+                "why": "Explore royal museums and courtyards"
+              },
+              {
+                "time": "13:30",
+                "name": "Lunch at Chit Chat Restaurant",
+                "type": "food",
+                "place_id": "p1",
+                "lat": 26.92474,
+                "lon": 75.78959,
+                "cost": 1000.0,
+                "why": "Popular local cuisine"
+              },
+              {
+                "time": "16:00",
+                "name": "Transport to hotel",
+                "type": "transport",
+                "place_id": null,
+                "lat": null,
+                "lon": null,
+                "cost": 0.0,
+                "why": "Rest before evening"
+              },
+              {
+                "time": "18:30",
+                "name": "Dinner at Kalyan Rooftop Restaurant",
+                "type": "food",
+                "place_id": "p2",
+                "lat": 26.9162,
+                "lon": 75.79587,
+                "cost": 1200.0,
+                "why": "Rooftop views and Rajasthani dishes"
+              }
+            ],
+            "day_total": 3600.0
+          },
+          {
+            "day": 2,
+            "date": "2026-11-27",
+            "theme": "Fort and Lakeside",
+            "weather": {
+              "max": 24.9,
+              "min": 14.9,
+              "rain_chance": 0,
+              "code": 0,
+              "description": "clear sky",
+              "note": "Clear sky, ideal for outdoor forts and viewpoints"
+            },
+            "activities": [
+              {
+                "time": "09:00",
+                "name": "Amer Palace",
+                "type": "sightseeing",
+                "place_id": "p28",
+                "lat": 26.98594,
+                "lon": 75.85371,
+                "cost": 1400.0,
+                "why": "Majestic fort with stunning architecture"
+              },
+              {
+                "time": "12:00",
+                "name": "Lunch at Rawat Misthan Bhandar",
+                "type": "food",
+                "place_id": "p4",
+                "lat": 26.92111,
+                "lon": 75.79659,
+                "cost": 800.0,
+                "why": "Famous sweets and snacks"
+              },
+              {
+                "time": "14:30",
+                "name": "Lake Palace Viewpoint",
+                "type": "sightseeing",
+                "place_id": "p26",
+                "lat": 26.95561,
+                "lon": 75.84327,
+                "cost": 0.0,
+                "why": "Scenic lakeside photo spot"
+              },
+              {
+                "time": "16:30",
+                "name": "Coffee break at Half Light Coffee Roasters",
+                "type": "food",
+                "place_id": "p7",
+                "lat": 26.90739,
+                "lon": 75.79541,
+                "cost": 600.0,
+                "why": "Relax with quality coffee"
+              },
+              {
+                "time": "19:30",
+                "name": "Dinner at Marky Momos",
+                "type": "food",
+                "place_id": "p10",
+                "lat": 26.92635,
+                "lon": 75.82764,
+                "cost": 1000.0,
+                "why": "Casual dinner with diverse menu"
+              }
+            ],
+            "day_total": 3800.0
+          },
+          {
+            "day": 3,
+            "date": "2026-11-28",
+            "theme": "Cultural Wrap‑up",
+            "weather": {
+              "max": 24.7,
+              "min": 13.9,
+              "rain_chance": 0,
+              "code": 2,
+              "description": "partly cloudy",
+              "note": "Partly cloudy, mix of indoor and brief outdoor visits"
+            },
+            "activities": [
+              {
+                "time": "09:00",
+                "name": "Sheesh Mahal",
+                "type": "sightseeing",
+                "place_id": "p21",
+                "lat": 26.98547,
+                "lon": 75.85009,
+                "cost": 0.0,
+                "why": "Intricate mirror work inside the palace"
+              },
+              {
+                "time": "11:30",
+                "name": "Stepwell Panna Meena",
+                "type": "sightseeing",
+                "place_id": "p20",
+                "lat": 26.99121,
+                "lon": 75.85123,
+                "cost": 0.0,
+                "why": "Unique historic water architecture"
+              },
+              {
+                "time": "13:30",
+                "name": "Lunch – Street food at local market",
+                "type": "food",
+                "place_id": null,
+                "lat": null,
+                "lon": null,
+                "cost": 800.0,
+                "why": "Taste authentic Jaipur street fare"
+              },
+              {
+                "time": "15:00",
+                "name": "Shopping at local market",
+                "type": "shopping",
+                "place_id": null,
+                "lat": null,
+                "lon": null,
+                "cost": 0.0,
+                "why": "Buy souvenirs and handicrafts"
+              },
+              {
+                "time": "18:30",
+                "name": "Dinner at Café BAE",
+                "type": "food",
+                "place_id": "p9",
+                "lat": 26.89979,
+                "lon": 75.79295,
+                "cost": 1000.0,
+                "why": "End trip with relaxed café ambience"
+              }
+            ],
+            "day_total": 1800.0
+          }
+        ],
+        "trip_costs": [
+          {
+            "label": "Guesthouse (2 nights)",
+            "category": "stay",
+            "cost": 8000.0
+          },
+          {
+            "label": "Local transport (auto/rickshaw)",
+            "category": "transport",
+            "cost": 2000.0
+          }
+        ],
+        "budget": {
+          "total": 19200.0,
+          "limit": 25000.0,
+          "currency": "INR",
+          "by_category": {
+            "stay": 8000.0,
+            "food": 6400.0,
+            "sightseeing": 2800.0,
+            "transport": 2000.0,
+            "shopping": 0.0
+          },
+          "within_budget": true,
+          "percent_used": 76.8
+        },
+        "revisions": [],
+        "issues": [],
+        "assumptions": [
+          "Guesthouse cost estimated at 4,000 INR per night for two people",
+          "Local transport budget covers airport‑hotel transfers and daily short rides",
+          "Meal costs are average restaurant prices for two persons",
+          "Entry fees based on typical rates for 2026",
+          "No major festivals affecting prices or crowd levels",
+          "All prices are estimates made by the LLM, not live quotes."
+        ],
+        "places": [
+          {
+            "name": "Chit Chat Restaurant",
+            "type": "restaurant",
+            "lat": 26.92474,
+            "lon": 75.78959,
+            "distance_km": 0.6,
+            "notable": false,
+            "cuisine": "indian",
+            "id": "p1",
+            "category": "food"
+          },
+          {
+            "name": "Kalyan Rooftop Restaurant",
+            "type": "restaurant",
+            "lat": 26.9162,
+            "lon": 75.79587,
+            "distance_km": 0.9,
+            "notable": false,
+            "cuisine": "italian_pizza;crepe;noodles;asian;pancake;italian;sandwich;curry;ice_cream;local;mediterranean;chinese;tea;fine_dining;pizza;pasta;indian",
+            "id": "p2",
+            "category": "food"
+          },
+          {
+            "name": "Charis cafe",
+            "type": "cafe",
+            "lat": 26.91328,
+            "lon": 75.79408,
+            "distance_km": 0.9,
+            "notable": false,
+            "cuisine": "breakfast;indian",
+            "id": "p3",
+            "category": "food"
+          },
+          {
+            "name": "Rawat Misthan Bhandar",
+            "type": "cafe",
+            "lat": 26.92111,
+            "lon": 75.79659,
+            "distance_km": 0.9,
+            "notable": false,
+            "id": "p4",
+            "category": "food"
+          },
+          {
+            "name": "Starbucks",
+            "type": "cafe",
+            "lat": 26.91086,
+            "lon": 75.79526,
+            "distance_km": 1.2,
+            "notable": false,
+            "cuisine": "coffee_shop;coffee",
+            "id": "p5",
+            "category": "food"
+          },
+          {
+            "name": "Jas kitchen",
+            "type": "restaurant",
+            "lat": 26.92809,
+            "lon": 75.79707,
+            "distance_km": 1.3,
+            "notable": false,
+            "id": "p6",
+            "category": "food"
+          },
+          {
+            "name": "Half Light Coffee Roasters",
+            "type": "cafe",
+            "lat": 26.90739,
+            "lon": 75.79541,
+            "distance_km": 1.6,
+            "notable": false,
+            "cuisine": "american;coffee_shop;international",
+            "id": "p7",
+            "category": "food"
+          },
+          {
+            "name": "Cafe Coffee Day",
+            "type": "cafe",
+            "lat": 26.90607,
+            "lon": 75.79705,
+            "distance_km": 1.8,
+            "notable": false,
+            "cuisine": "coffee_shop",
+            "id": "p8",
+            "category": "food"
+          },
+          {
+            "name": "Café BAE",
+            "type": "cafe",
+            "lat": 26.89979,
+            "lon": 75.79295,
+            "distance_km": 2.3,
+            "notable": false,
+            "id": "p9",
+            "category": "food"
+          },
+          {
+            "name": "Marky Momos",
+            "type": "restaurant",
+            "lat": 26.92635,
+            "lon": 75.82764,
+            "distance_km": 4.0,
+            "notable": false,
+            "cuisine": "chinese",
+            "id": "p10",
+            "category": "food"
+          },
+          {
+            "name": "Hotel Marc Inn",
+            "type": "restaurant",
+            "lat": 26.91101,
+            "lon": 75.74217,
+            "distance_km": 4.6,
+            "notable": false,
+            "id": "p11",
+            "category": "food"
+          },
+          {
+            "name": "Coffee America",
+            "type": "cafe",
+            "lat": 26.86138,
+            "lon": 75.77354,
+            "distance_km": 6.6,
+            "notable": false,
+            "cuisine": "coffee_shop;pizza;italian;chinese;regional",
+            "id": "p12",
+            "category": "food"
+          },
+          {
+            "name": "Mehfil e Chaii",
+            "type": "cafe",
+            "lat": 26.90963,
+            "lon": 75.71801,
+            "distance_km": 7.0,
+            "notable": false,
+            "cuisine": "pizza;coffee_shop;burger;chinese;sandwich;indian;ice_cream;noodle;fries;tea;breakfast",
+            "id": "p13",
+            "category": "food"
+          },
+          {
+            "name": "SRASH CAFE",
+            "type": "cafe",
+            "lat": 26.98249,
+            "lon": 75.7396,
+            "distance_km": 8.5,
+            "notable": false,
+            "id": "p14",
+            "category": "food"
+          },
+          {
+            "name": "BTS Burger To Shakei",
+            "type": "cafe",
+            "lat": 26.84168,
+            "lon": 75.77005,
+            "distance_km": 8.8,
+            "notable": false,
+            "cuisine": "burger;fries",
+            "id": "p15",
+            "category": "food"
+          },
+          {
+            "name": "Hawa Mahal",
+            "type": "attraction",
+            "lat": 26.92393,
+            "lon": 75.82687,
+            "distance_km": 3.9,
+            "notable": true,
+            "id": "p16",
+            "category": "history"
+          },
+          {
+            "name": "Lake Palace",
+            "type": "attraction",
+            "lat": 26.95347,
+            "lon": 75.84613,
+            "distance_km": 6.9,
+            "notable": true,
+            "id": "p17",
+            "category": "history"
+          },
+          {
+            "name": "City Palace",
+            "type": "attraction",
+            "lat": 26.92621,
+            "lon": 75.82383,
+            "distance_km": 3.6,
+            "notable": true,
+            "id": "p18",
+            "category": "history"
+          },
+          {
+            "name": "Royal Gaitor",
+            "type": "monument",
+            "lat": 26.94298,
+            "lon": 75.82465,
+            "distance_km": 4.5,
+            "notable": true,
+            "id": "p19",
+            "category": "history"
+          },
+          {
+            "name": "Stepwell Panna Meena",
+            "type": "monument",
+            "lat": 26.99121,
+            "lon": 75.85123,
+            "distance_km": 10.1,
+            "notable": true,
+            "id": "p20",
+            "category": "history"
+          },
+          {
+            "name": "Sheesh Mahal",
+            "type": "monument",
+            "lat": 26.98547,
+            "lon": 75.85009,
+            "distance_km": 9.6,
+            "notable": false,
+            "id": "p21",
+            "category": "history"
+          },
+          {
+            "name": "Shaheed Smarak",
+            "type": "memorial",
+            "lat": 26.9174,
+            "lon": 75.80178,
+            "distance_km": 1.4,
+            "notable": false,
+            "id": "p22",
+            "category": "history"
+          },
+          {
+            "name": "Paanch Batti",
+            "type": "monument",
+            "lat": 26.91625,
+            "lon": 75.80986,
+            "distance_km": 2.2,
+            "notable": false,
+            "id": "p23",
+            "category": "history"
+          },
+          {
+            "name": "Police Shahid Smarak",
+            "type": "memorial",
+            "lat": 26.8989,
+            "lon": 75.81621,
+            "distance_km": 3.6,
+            "notable": false,
+            "id": "p24",
+            "category": "history"
+          },
+          {
+            "name": "Suraj Pol Gate",
+            "type": "monument",
+            "lat": 26.91914,
+            "lon": 75.84491,
+            "distance_km": 5.7,
+            "notable": false,
+            "id": "p25",
+            "category": "history"
+          },
+          {
+            "name": "Lake Palace Viewpoint , JAIPUR",
+            "type": "viewpoint",
+            "lat": 26.95561,
+            "lon": 75.84327,
+            "distance_km": 6.8,
+            "notable": false,
+            "id": "p26",
+            "category": "history"
+          },
+          {
+            "name": "Ganesh Pol",
+            "type": "monument",
+            "lat": 26.98609,
+            "lon": 75.85059,
+            "distance_km": 9.7,
+            "notable": false,
+            "id": "p27",
+            "category": "history"
+          },
+          {
+            "name": "Amer Palace",
+            "type": "attraction",
+            "lat": 26.98594,
+            "lon": 75.85371,
+            "distance_km": 9.9,
+            "notable": false,
+            "id": "p28",
+            "category": "history"
+          }
+        ],
+        "stats": {
+          "models": [
+            "openai/gpt-oss-120b"
+          ],
+          "llm_calls": 3,
+          "tokens": 3796,
+          "tool_calls": 5,
+          "recoveries": 0,
+          "json_repairs": 0,
+          "revisions": 0,
+          "duration_s": 15.5
+        }
+      },
+      "timestamp": "2026-11-26T14:21:34.285+00:00"
+    }
+  ]
+}
