@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>TripPilot: Project Report</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  :root { --ink: #1b1f2e; --muted: #5b6275; --line: #e3e6ee; --accent: #ff6a3d; --accent2: #e8476b; --soft: #fff4ee; --amber: #f59e0b; --amberSoft: #fff8e6; --green: #129a6a; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Inter, Arial, sans-serif; color: var(--ink); font-size: 10.2pt; line-height: 1.45; margin: 0; }
+  h1, h2, h3 { font-family: "Segoe UI", Arial, sans-serif; line-height: 1.15; margin: 0; }
+  h2 { font-size: 15pt; margin: 0 0 8px; padding-bottom: 5px; border-bottom: 2px solid var(--accent); }
+  h3 { font-size: 11pt; margin: 12px 0 5px; }
+  p { margin: 5px 0; }
+  ul { margin: 4px 0 4px 18px; padding: 0; }
+  li { margin: 2px 0; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9pt; background: #f3f4f8; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, monospace; font-size: 8.6pt; background: #f6f7fb; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; margin: 6px 0; white-space: pre-wrap; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 4px; font-size: 9.2pt; }
+  th, td { text-align: left; vertical-align: top; padding: 5px 7px; border-bottom: 1px solid var(--line); }
+  th { background: #f6f7fb; font-weight: 600; }
+  section { margin-bottom: 14px; }
+  .page { page-break-after: always; }
+  .avoid { break-inside: avoid; }
+  .muted { color: var(--muted); }
+  .shot { width: 100%; border: 1px solid var(--line); border-radius: 8px; display: block; }
+  figure { margin: 8px 0 10px; break-inside: avoid; }
+  figcaption { font-size: 8.8pt; color: var(--muted); margin-top: 4px; }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 99px; background: var(--soft); color: #b2401c; font-size: 8.8pt; margin: 0 4px 4px 0; border: 1px solid #ffd9c7; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; break-inside: avoid; }
+  .card h3 { margin-top: 0; }
+  .kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
+  .kpi div { border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; }
+  .kpi b { display: block; font-size: 14pt; color: var(--accent2); }
+  .kpi span { font-size: 8.6pt; color: var(--muted); }
+  /* cover */
+  .cover { height: 262mm; display: flex; flex-direction: column; }
+  .cover .band { background: linear-gradient(135deg, #0b1030 0%, #1c1446 55%, #3a1838 100%); color: white; border-radius: 12px; padding: 26px 26px 22px; }
+  .cover .tag { font-size: 9pt; letter-spacing: .18em; text-transform: uppercase; color: #ffb36b; font-weight: 600; }
+  .cover h1 { font-size: 40pt; margin: 8px 0 4px; letter-spacing: -0.5px; }
+  .cover h1 span { color: #ff8a5c; }
+  .cover .sub { font-size: 13pt; color: #d7dbef; }
+  .cover .meta { margin-top: 14px; font-size: 9.5pt; color: #b9bfdc; }
+  .cover .meta a { color: #ffb36b; }
+  /* component diagram */
+  .arch { display: grid; grid-template-columns: 1fr 1.5fr 1.1fr; gap: 10px; align-items: stretch; margin: 6px 0; }
+  .arch .col { border: 1px dashed #c9cede; border-radius: 10px; padding: 8px; }
+  .arch .col > b { display: block; font-size: 8.6pt; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 6px; }
+  .arch .box { border: 1px solid #ffc7ad; background: var(--soft); border-radius: 7px; padding: 5px 7px; margin-bottom: 6px; font-size: 8.8pt; }
+  .arch .box.api { border-color: #b9d6ff; background: #f1f7ff; }
+  .arch .box.fault { border-color: #f6d28b; background: var(--amberSoft); }
+  .arch .box b { font-size: 9.2pt; }
+  a { color: #c2410c; }
+</style>
+</head>
+<body>
+
+<!-- ============================ COVER ============================ -->
+<div class="page cover">
+  <div class="band">
+    <div class="tag">Agentic AI Engineer Intern · Take-home assignment</div>
+    <h1>Trip<span>Pilot</span></h1>
+    <div class="sub">An agentic AI that plans budget trips: it writes a plan, calls live tools, recovers from failures and checks its own math.</div>
+    <div class="meta">
+      Source code: <a href="https://github.com/SheinRG/node2">github.com/SheinRG/node2</a><br />
+      Stack: Python, FastAPI, Groq (gpt-oss-120b), React, TypeScript, Tailwind, Motion, Leaflet · November 2026
+    </div>
+  </div>
+  <figure style="margin-top:14px">
+    <img class="shot" src="../screenshots/1-hero.jpg" alt="TripPilot start screen" />
+    <figcaption>The start screen. The user describes a trip in plain English and can choose a failure to simulate.</figcaption>
+  </figure>
+  <div class="kpi">
+    <div><b>5</b><span>tools, all free and keyless</span></div>
+    <div><b>7</b><span>pipeline stages, hand-written loop</span></div>
+    <div><b>3</b><span>kinds of self-correction shown</span></div>
+    <div><b>~4k to 8k</b><span>LLM tokens per full run</span></div>
+  </div>
+  <p class="muted" style="margin-top:auto;font-size:9pt">Contents: 1 Overview · 2 Pipeline · 3 Architecture · 4 Tools · 5 Failure handling · 6 The application · 7 Sample runs · 8 Running and testing · 9 Limitations and next steps</p>
+</div>
+
+<!-- ============================ 1 OVERVIEW ============================ -->
+<section>
+  <h2>1. Overview</h2>
+  <p>
+    TripPilot turns a goal like <i>"3 days in Jaipur for 2 people under ₹25,000, we love food and history"</i>
+    into a day-by-day itinerary with real places from OpenStreetMap, a live weather forecast, estimated costs
+    and a budget check. The agent shows its plan before acting, calls tools step by step, decides by itself how
+    to recover when a step fails, and revises the itinerary when the calculator says it is over budget.
+    The result is returned as structured JSON and shown in a terminal view and an animated web view.
+  </p>
+  <h3>How the assignment requirements are met</h3>
+  <table>
+    <tr><th style="width:28%">Requirement</th><th>How TripPilot does it</th></tr>
+    <tr><td>Accept a high-level goal</td><td>Plain English goal from the CLI or the web app. The LLM extracts city, days, people, budget, currency and interests, and asks one question if the city, budget or currency is missing.</td></tr>
+    <tr><td>Decompose the goal (visible plan)</td><td>The LLM writes 3 to 7 steps, each with a tool, arguments and a one-line reason. The plan is shown before any tool runs.</td></tr>
+    <tr><td>Use at least two tools</td><td>Five tools: <code>geocode_city</code>, <code>get_weather</code>, <code>find_places</code>, <code>convert_currency</code>, <code>calculate_budget</code>.</td></tr>
+    <tr><td>Self-correct on failure</td><td>Failed tool steps go to the LLM, which chooses retry, skip or continue without the data. Invalid LLM JSON is sent back for repair. An over-budget itinerary is revised and re-checked.</td></tr>
+    <tr><td>Structured final output</td><td>JSON with trip, days, activities (with coordinates), weather, costs, budget breakdown, revisions, issues and assumptions. Every run is saved with its full event log.</td></tr>
+    <tr><td>No provided dataset</td><td>All data comes from free public APIs at run time. Prices are LLM estimates, clearly labelled. Simulated failures are documented.</td></tr>
+  </table>
+  <h3>Main design rule</h3>
+  <p><b>The LLM decides, the code guards.</b> The LLM chooses the tools, interprets their results, decides how to recover and what to cut. The code only enforces limits, validates output and does the arithmetic through a tool. There are no hardcoded answers or fixed rules about trips.</p>
+</section>
+
+<!-- ============================ 2 PIPELINE ============================ -->
+<section class="avoid">
+  <h2>2. The agent pipeline</h2>
+  <svg viewBox="0 0 760 445" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4b5263"/></marker>
+      <marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d97706"/></marker>
+      <marker id="arG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#129a6a"/></marker>
+    </defs>
+    <style>
+      .b { fill: #fff4ee; stroke: #ff7a45; stroke-width: 1.6; }
+      .a { fill: #fff8e6; stroke: #e39a12; stroke-width: 1.6; }
+      .g { fill: #ecfaf3; stroke: #18a874; stroke-width: 1.6; }
+      .d { fill: #f6f7fb; stroke: #9aa1b3; stroke-width: 1.3; stroke-dasharray: 5 4; }
+      .t { font-size: 13px; font-weight: 700; fill: #1b1f2e; }
+      .s { font-size: 10.5px; fill: #4b5263; }
+      .l { font-size: 10px; fill: #4b5263; font-style: italic; }
+      .la { font-size: 10px; fill: #b45309; font-style: italic; }
+      .lg { font-size: 10px; fill: #0f7a54; font-style: italic; }
+      .badge { font-size: 8.5px; font-weight: 700; fill: white; }
+      .ln { stroke: #4b5263; stroke-width: 1.5; fill: none; }
+      .lnA { stroke: #d97706; stroke-width: 1.5; fill: none; }
+      .lnG { stroke: #129a6a; stroke-width: 1.5; fill: none; }
+    </style>
+
+    <!-- row 1 -->
+    <rect x="8" y="34" width="112" height="58" rx="29" class="d"/>
+    <text x="64" y="58" text-anchor="middle" class="t">User goal</text>
+    <text x="64" y="74" text-anchor="middle" class="s">plain English</text>
+
+    <rect x="148" y="28" width="160" height="70" rx="10" class="b"/>
+    <rect x="262" y="34" width="38" height="14" rx="7" fill="#ff7a45"/><text x="281" y="44" text-anchor="middle" class="badge">LLM</text>
+    <text x="160" y="52" class="t">1  PARSE</text>
+    <text x="160" y="70" class="s">goal → TripRequest: city, days,</text>
+    <text x="160" y="84" class="s">people, budget, currency</text>
+
+    <rect x="336" y="28" width="160" height="70" rx="10" class="b"/>
+    <rect x="450" y="34" width="38" height="14" rx="7" fill="#ff7a45"/><text x="469" y="44" text-anchor="middle" class="badge">LLM</text>
+    <text x="348" y="52" class="t">2  PLAN</text>
+    <text x="348" y="70" class="s">3 to 7 steps: tool, args, why</text>
+    <text x="348" y="84" class="s">args may use "$1.lat"</text>
+
+    <rect x="524" y="28" width="172" height="70" rx="10" class="b"/>
+    <rect x="648" y="34" width="40" height="14" rx="7" fill="#4b5263"/><text x="668" y="44" text-anchor="middle" class="badge">TOOLS</text>
+    <text x="536" y="52" class="t">3  EXECUTE</text>
+    <text x="536" y="70" class="s">geocode · weather · places</text>
+    <text x="536" y="84" class="s">· currency, one step at a time</text>
+
+    <path d="M120 63 H146" class="ln" marker-end="url(#ar)"/>
+    <path d="M308 63 H334" class="ln" marker-end="url(#ar)"/>
+    <path d="M496 63 H522" class="ln" marker-end="url(#ar)"/>
+
+    <!-- clarification -->
+    <rect x="148" y="150" width="160" height="54" rx="10" class="d"/>
+    <text x="160" y="172" class="t" style="font-size:11.5px">needs_clarification</text>
+    <text x="160" y="190" class="s">ask one question, stop</text>
+    <path d="M228 98 V148" class="ln" marker-end="url(#ar)" stroke-dasharray="4 3"/>
+    <text x="234" y="128" class="l">city / budget missing</text>
+
+    <!-- recovery -->
+    <rect x="524" y="150" width="172" height="70" rx="10" class="a"/>
+    <rect x="650" y="156" width="38" height="14" rx="7" fill="#e39a12"/><text x="669" y="166" text-anchor="middle" class="badge">LLM</text>
+    <text x="536" y="174" class="t" style="font-size:12px">Recovery decision</text>
+    <text x="536" y="192" class="s">retry (new args), skip,</text>
+    <text x="536" y="206" class="s">or use_fallback + reason</text>
+    <path d="M580 98 V148" class="lnA" marker-end="url(#arA)"/>
+    <text x="510" y="128" text-anchor="end" class="la">tool error →</text>
+    <path d="M640 148 V100" class="lnA" marker-end="url(#arA)"/>
+    <text x="646" y="128" class="la">retry (max 2)</text>
+
+    <!-- execute to build -->
+    <path d="M696 63 H728 V292 H698" class="ln" marker-end="url(#ar)"/>
+    <text x="733" y="180" class="l" transform="rotate(90 733 180)">all steps done or limit hit</text>
+
+    <!-- row 3 -->
+    <rect x="524" y="258" width="172" height="70" rx="10" class="b"/>
+    <rect x="650" y="264" width="38" height="14" rx="7" fill="#ff7a45"/><text x="669" y="274" text-anchor="middle" class="badge">LLM</text>
+    <text x="536" y="282" class="t">4  BUILD</text>
+    <text x="536" y="300" class="s">itinerary from tool results only;</text>
+    <text x="536" y="314" class="s">stops must use real place ids</text>
+
+    <rect x="336" y="258" width="160" height="70" rx="10" class="b"/>
+    <rect x="440" y="264" width="48" height="14" rx="7" fill="#4b5263"/><text x="464" y="274" text-anchor="middle" class="badge">CODE</text>
+    <text x="348" y="282" class="t">5  CHECK</text>
+    <text x="348" y="300" class="s">all costs → calculate_budget</text>
+    <text x="348" y="314" class="s">(the LLM never adds numbers)</text>
+    <path d="M524 293 H498" class="ln" marker-end="url(#ar)"/>
+
+    <rect x="336" y="368" width="160" height="70" rx="10" class="a"/>
+    <rect x="450" y="374" width="38" height="14" rx="7" fill="#e39a12"/><text x="469" y="384" text-anchor="middle" class="badge">LLM</text>
+    <text x="348" y="392" class="t">6  REVISE</text>
+    <text x="348" y="410" class="s">gets per-category breakdown,</text>
+    <text x="348" y="424" class="s">decides what to change</text>
+    <path d="M384 328 V366" class="lnA" marker-end="url(#arA)"/>
+    <text x="378" y="352" text-anchor="end" class="la">over budget (max 2 rounds)</text>
+    <path d="M448 366 V330" class="lnA" marker-end="url(#arA)"/>
+    <text x="454" y="352" class="la">re-check</text>
+
+    <rect x="148" y="258" width="160" height="70" rx="10" class="g"/>
+    <text x="160" y="282" class="t">7  FINISH</text>
+    <text x="160" y="300" class="s">final JSON + full event log</text>
+    <text x="160" y="314" class="s">saved to runs/&lt;id&gt;.json</text>
+    <path d="M336 293 H310" class="lnG" marker-end="url(#arG)"/>
+    <text x="322" y="252" text-anchor="middle" class="lg">within budget</text>
+
+    <!-- legend -->
+    <rect x="8" y="372" width="14" height="10" rx="3" class="b"/><text x="28" y="381" class="s">main stage</text>
+    <rect x="8" y="390" width="14" height="10" rx="3" class="a"/><text x="28" y="399" class="s">self-correction</text>
+    <rect x="8" y="408" width="14" height="10" rx="3" class="d"/><text x="28" y="417" class="s">exit without a plan</text>
+    <text x="8" y="436" class="s">Every box emits events (SSE + terminal + run file)</text>
+  </svg>
+  <table>
+    <tr><th style="width:17%">Stage</th><th>What happens</th></tr>
+    <tr><td>1 PARSE</td><td>The LLM turns the goal into a validated <code>TripRequest</code>. Defaults it assumes (for example 1 traveller) are written into <code>assumptions</code>.</td></tr>
+    <tr><td>2 PLAN</td><td>The LLM writes the research steps. A step can use an earlier result with a reference like <code>{"lat": "$1.lat"}</code>, so the whole plan is visible before anything runs. Code checks ids are unique and references point backwards.</td></tr>
+    <tr><td>3 EXECUTE</td><td>Each step calls one tool. On error the LLM gets the error and the results so far, and decides: retry (possibly with new arguments), skip, or use_fallback. Its reason is shown and saved in <code>issues</code>.</td></tr>
+    <tr><td>4 BUILD</td><td>The LLM drafts the itinerary from the tool results only. Places are given ids (p1, p2, ...); an unknown id is rejected and sent back, so the LLM cannot invent places or coordinates.</td></tr>
+    <tr><td>5 CHECK / 6 REVISE</td><td>Code sends every cost to <code>calculate_budget</code>. If over budget, the LLM gets the per-category and per-day breakdown and revises; the tool re-checks. At most 2 rounds.</td></tr>
+    <tr><td>7 FINISH</td><td>Weather and coordinates are attached from the tool data, and the result plus every event is saved.</td></tr>
+  </table>
+</section>
+
+<!-- ============================ 3 ARCHITECTURE ============================ -->
+<section class="avoid">
+  <h2>3. Architecture</h2>
+  <div class="arch">
+    <div class="col"><b>Clients</b>
+      <div class="box"><b>cli.py</b><br/>colored event log in the terminal</div>
+      <div class="box"><b>React web app</b><br/>plan checklist, live map, agent log, budget ring, itinerary</div>
+      <div class="box"><b>Replay</b><br/>/?run=&lt;id&gt; replays a saved run</div>
+    </div>
+    <div class="col"><b>Backend (Python)</b>
+      <div class="box"><b>main.py</b> · FastAPI: POST /api/plan, GET /api/plan/{id}/stream (SSE), GET /api/plan/{id}</div>
+      <div class="box"><b>agent.py</b> · the loop, limits, events, run files</div>
+      <div class="box"><b>llm.py</b> · ask_json: JSON mode + Pydantic validation + repair, 429 handling, model fallback, token tracking</div>
+      <div class="box"><b>prompts.py · models.py</b> · all prompts; schemas for every LLM answer</div>
+      <div class="box"><b>tools.py</b> · 5 tools behind one <code>run_tool()</code>; tools never raise</div>
+      <div class="box fault"><b>faults.py</b> · demo failure injection, hooked only into run_tool() and ask_json()</div>
+    </div>
+    <div class="col"><b>Free public APIs</b>
+      <div class="box api"><b>Groq</b> · gpt-oss-120b (fallback gpt-oss-20b)</div>
+      <div class="box api"><b>Open-Meteo</b> · geocoding and forecast</div>
+      <div class="box api"><b>OpenStreetMap</b> · Overpass, with Nominatim as backup</div>
+      <div class="box api"><b>Frankfurter</b> · ECB exchange rates</div>
+      <div class="box api"><b>Stadia Maps</b> · dark map tiles (keyless on localhost)</div>
+    </div>
+  </div>
+  <h3>Who decides what</h3>
+  <table>
+    <tr><th>Decision</th><th style="width:34%">Made by</th></tr>
+    <tr><td>What the user wants; defaults for missing details</td><td>LLM (parse)</td></tr>
+    <tr><td>Which tools, in what order, with which arguments</td><td>LLM (plan)</td></tr>
+    <tr><td>What to do when a tool fails</td><td>LLM (recovery decision)</td></tr>
+    <tr><td>Places, times, cost estimates; what to cut when over budget</td><td>LLM (build, revise)</td></tr>
+    <tr><td>Adding up costs</td><td><code>calculate_budget</code> tool, never the LLM</td></tr>
+    <tr><td>Limits: 12 tool calls, 3 minutes, 2 retries per step, 2 JSON repairs, 2 revisions</td><td>Code (guardrails)</td></tr>
+    <tr><td>Output validation: JSON schema, known place ids, number of days</td><td>Code; errors go back to the LLM</td></tr>
+  </table>
+</section>
+
+<!-- ============================ 4 TOOLS ============================ -->
+<section class="avoid">
+  <h2>4. Tools</h2>
+  <p>Each tool is a plain async Python function. It never raises: it returns <code>{"ok": true, "data": ...}</code> or <code>{"ok": false, "error": "..."}</code>, so the LLM can read and react to failures.</p>
+  <table>
+    <tr><th style="width:21%">Tool</th><th style="width:24%">Source</th><th>Returns / notes</th></tr>
+    <tr><td><code>geocode_city</code></td><td>Open-Meteo Geocoding</td><td>name, country, lat, lon, timezone. "City, Country" prefers a match in that country.</td></tr>
+    <tr><td><code>get_weather</code></td><td>Open-Meteo Forecast</td><td>Per day: max/min °C, rain chance, WMO code and description. Up to 16 days.</td></tr>
+    <tr><td><code>find_places</code></td><td>Overpass, backup Nominatim</td><td>Up to 15 named places of one category within 10 km, most notable first (Wikipedia/Wikidata link). If Overpass is down it uses Nominatim, says so in the result, and skips Overpass for 5 minutes.</td></tr>
+    <tr><td><code>convert_currency</code></td><td>Frankfurter (ECB)</td><td>Converted amount and rate. About 30 currencies including INR; unknown codes return the supported list.</td></tr>
+    <tr><td><code>calculate_budget</code></td><td>Plain Python</td><td>Total, per-category and per-day totals, remaining, percent used, within_budget.</td></tr>
+  </table>
+</section>
+
+<!-- ============================ 5 FAILURES ============================ -->
+<section>
+  <h2>5. Failure handling and self-correction</h2>
+  <div class="grid2">
+    <div class="card"><h3>Injected for the demo</h3>
+      <ul>
+        <li><b>weather_down</b>: the first weather call times out. The LLM reads the error and decides; in the sample run it retried and the retry worked.</li>
+        <li><b>bad_json</b>: the first plan answer is cut in half. <code>ask_json</code> sends the parse error back and asks for the whole answer again.</li>
+        <li>Faults fire only inside the tool and LLM wrappers and emit a <code>fault_injected</code> event. The recovery is the normal code path; there is no special case in the agent.</li>
+      </ul>
+    </div>
+    <div class="card"><h3>Natural self-correction</h3>
+      <ul>
+        <li><b>Over budget</b>: the calculator reports the total; the LLM revises with the breakdown; the tool re-checks (up to 2 rounds).</li>
+        <li><b>Invalid LLM output</b>: schema errors, unknown place ids or a wrong number of days are sent back to the model to fix (up to 2 repairs).</li>
+        <li><b>Missing information</b>: no city or budget means one clarifying question instead of a guess.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Real failures found while building (and what changed)</h3>
+  <table>
+    <tr><th style="width:28%">What happened</th><th>Fix</th></tr>
+    <tr><td>The public Overpass server was down (502, timeouts)</td><td><code>find_places</code> falls back to Nominatim, filters its results by OSM class, and labels the source.</td></tr>
+    <tr><td>A "repaired" plan silently lost 3 of 4 steps</td><td>The model fixed cut-off JSON by closing the brackets. Broken JSON now gets "write the whole answer again", plans must have 3 to 7 steps, and a regression test covers it.</td></tr>
+    <tr><td>Groq's free daily token cap (200k per model)</td><td>On a daily-cap 429 the wrapper switches to a fallback model and emits <code>model_switch</code>; short 429s wait and retry once.</td></tr>
+    <tr><td>llama-3.3-70b-versatile removed; CARTO tiles now need a key</td><td>Switched to <code>openai/gpt-oss-120b</code> and Stadia Maps tiles. Both documented.</td></tr>
+  </table>
+</section>
+
+<!-- ============================ 6 APPLICATION ============================ -->
+<section>
+  <h2>6. The application</h2>
+  <p>The web app follows the agent live over Server-Sent Events. Every screen is driven by the same event stream that the CLI prints.</p>
+  <figure>
+    <img class="shot" src="../screenshots/2-agent-trace.jpg" alt="Live agent trace" />
+    <figcaption><b>Live agent view</b> (tight-budget sample). Left: the plan as a checklist with status icons. Center: 40 real places from OpenStreetMap and the budget ring, which went from ₹10,650 (152%, red) to ₹6,600 (94%, green) after the agent's revision. Right: the agent log with the revision's before/after changes.</figcaption>
+  </figure>
+  <figure>
+    <img class="shot" src="../screenshots/3-itinerary.jpg" alt="Itinerary view" />
+    <figcaption><b>Itinerary view.</b> Day cards with the live forecast and a timeline; numbered stops match the route map for the selected day; the budget breakdown comes from the calculator tool. Costs are labelled as estimates.</figcaption>
+  </figure>
+  <figure>
+    <img class="shot" src="../screenshots/4-revisions-boarding-pass.jpg" alt="Revisions and boarding pass" />
+    <figcaption><b>What the agent changed</b> (before/after chips with reasons), a boarding-pass summary, JSON download and run statistics (LLM calls, tokens, tool calls, recoveries).</figcaption>
+  </figure>
+</section>
+
+<!-- ============================ 7 SAMPLES ============================ -->
+<section class="avoid">
+  <h2>7. Sample runs (real, unedited)</h2>
+  <p>Recorded with the CLI against the live APIs and <code>gpt-oss-120b</code>. Transcripts and full JSON event logs are in <code>samples/</code>, and each can be replayed in the web app with <code>/?run=&lt;name&gt;</code>.</p>
+  <table>
+    <tr><th>Sample</th><th>What it shows</th><th>Result</th><th>Cost</th></tr>
+    <tr><td><code>01_normal_jaipur</code><br/>3 days, 2 people, ₹25,000</td><td>Normal path: plan, 4 tool steps, draft, calculator check</td><td>₹19,200 of ₹25,000</td><td>5 tool calls, 3 LLM calls, 3,796 tokens, 15.5 s</td></tr>
+    <tr><td><code>02_weather_down_lisbon</code><br/>4 days, 2 people, $1,500</td><td>Injected weather timeout; the LLM chose to retry and it worked. The planner also chose a EUR→USD conversion on its own.</td><td>$1,140 of $1,500</td><td>7 tool calls, 1 recovery, 4,419 tokens, 22.3 s</td></tr>
+    <tr><td><code>03_tight_budget_revision</code><br/>3 days, 2 people, ₹7,000</td><td>Self-correction: draft at 152% of budget, the LLM made 9 changes, the tool re-checked</td><td>₹10,650 → ₹6,600 of ₹7,000</td><td>7 tool calls, 1 revision, 7,940 tokens, 39.6 s</td></tr>
+  </table>
+  <h3>Excerpt from sample 2 (weather_down)</h3>
+<pre>get_weather(lat=38.72509, lon=-9.1498, days=4)
+fault_injected  Injected failure: the weather API will time out (weather_down)
+step_result     get_weather failed: Weather API timed out after 10s.
+llm_call        recover: ... tokens
+recovery        retry: Let's try the weather request again to ensure we can balance indoor museum ...
+step_start      get_weather(lat=38.72509, lon=-9.1498, days=4)
+step_result     Got a 4-day forecast</pre>
+</section>
+
+<!-- ============================ 8 RUN & TEST ============================ -->
+<section class="avoid">
+  <h2>8. Running and testing</h2>
+  <div class="grid2">
+    <div class="card"><h3>Backend (Windows PowerShell)</h3>
+<pre>cd backend
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+copy .env.example .env   # add GROQ_API_KEY
+.venv\Scripts\python -m uvicorn main:app --port 8000</pre>
+    </div>
+    <div class="card"><h3>Frontend</h3>
+<pre>cd frontend
+npm install
+npm run dev              # http://localhost:5173
+# backend on another port:
+# $env:BACKEND_URL="http://127.0.0.1:8001"</pre>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>CLI and failure modes</h3>
+<pre>python cli.py "Plan a 3-day trip to Jaipur for 2 people
+  under ₹25,000. We love food and history."
+python cli.py '...' --inject-failure weather_down
+python cli.py '...' --inject-failure bad_json</pre>
+    </div>
+    <div class="card"><h3>Tests</h3>
+<pre>python -m pytest -q      # 7 offline tests, no tokens
+python check_tools.py    # live smoke test of all tools</pre>
+      <p style="font-size:9pt">Tests cover budget math, bad cost items, JSON repair, giving up after two repairs, over budget triggering a revision, weather_down recovered by the LLM's decision, and an invented place id being rejected.</p>
+    </div>
+  </div>
+  <p class="muted" style="font-size:9pt">Linux/macOS: same steps with <code>python3 -m venv .venv</code>, <code>source .venv/bin/activate</code> and <code>cp .env.example .env</code>. Full details in the README.</p>
+</section>
+
+<!-- ============================ 9 LIMITS ============================ -->
+<section class="avoid">
+  <h2>9. Limitations and next steps</h2>
+  <div class="grid2">
+    <div class="card"><h3>Limitations</h3>
+      <ul>
+        <li>Prices are LLM estimates. Totals are exact, inputs are guesses.</li>
+        <li>No route optimization: stops can zigzag across the city.</li>
+        <li>The Nominatim backup is noisier than Overpass; food data depends on OSM coverage.</li>
+        <li>The LLM can reason oddly within the rules (for example more nights for less money). The calculator catches wrong totals, not wrong reasoning.</li>
+        <li>Runs live in memory and JSON files; one process, no users.</li>
+      </ul>
+    </div>
+    <div class="card"><h3>With more time</h3>
+      <ul>
+        <li>An evaluation script: 20 to 30 synthetic goals scored on plan validity, budget fit, grounding, recovery success and token cost.</li>
+        <li>A routing tool (OSRM) to order stops by travel time, and real price sources where they exist.</li>
+        <li>Let the user pin or remove places and have the agent re-plan around them.</li>
+        <li>Stream tokens for the long build step; cache geocoding and places per city.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
