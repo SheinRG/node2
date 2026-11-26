@@ -7,8 +7,9 @@ itinerary).
 
 Built for the Agentic AI Engineer Intern take-home (travel planning, Appendix A).
 
-![TripPilot screenshot](docs/screenshot.png)
-<!-- Screenshot placeholder: add docs/screenshot.png -->
+**Project report (PDF, 8 pages, with the pipeline diagram and screenshots): [docs/TripPilot_Report.pdf](docs/TripPilot_Report.pdf)**
+
+![TripPilot: live agent trace](docs/screenshots/2-agent-trace.jpg)
 
 ## What it does
 
@@ -190,6 +191,8 @@ docs/
   architecture.md  diagrams of the loop and the components
   ASSUMPTIONS.md   data sources, assumptions, simulated failures
   WRITEUP.md       design decisions, limitations, next steps
+  TripPilot_Report.pdf  the project report; source in docs/report/report.html
+  screenshots/     screenshots of the app
 samples/           3 real run transcripts and their full JSON logs
 ```
 

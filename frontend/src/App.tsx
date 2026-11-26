@@ -158,7 +158,10 @@ function Notice({ tone, title, children }: { tone: 'warn' | 'bad'; title: string
 
 export default function App() {
   const { state, start, reset } = useRun()
-  const [chosenView, setView] = useState<View | null>(null)
+  // ?view=trace opens a replayed run on the agent trace instead of the itinerary
+  const [chosenView, setView] = useState<View | null>(() =>
+    new URLSearchParams(window.location.search).get('view') === 'trace' ? 'trace' : null,
+  )
   const [answer, setAnswer] = useState('')
   const status = state.result?.status
   // Show the itinerary as soon as a run completes, unless the user picked a tab themselves.
