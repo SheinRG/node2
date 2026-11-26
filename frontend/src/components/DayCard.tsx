@@ -5,7 +5,7 @@ import { MapPin, Wallet } from 'lucide-react'
 import { useRef } from 'react'
 import type { Day } from '../api'
 import { money, prettyDate, stopNumbers } from '../lib/format'
-import { spring } from '../lib/motion'
+import { spring, trackPointer } from '../lib/motion'
 import WeatherIcon from './WeatherIcon'
 
 type Props = { day: Day; index: number; currency: string | null; selected: boolean; onSelect: () => void }
@@ -24,14 +24,24 @@ export default function DayCard({ day, index, currency, selected, onSelect }: Pr
       transition={{ ...spring, delay: 0.15 + index * 0.12 }}
       whileHover={{ y: -2 }}
       onClick={onSelect}
-      className={`glass relative cursor-pointer rounded-3xl p-5 transition-colors sm:p-6 ${
+      onPointerMove={trackPointer}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          onSelect()
+        }
+      }}
+      tabIndex={0}
+      aria-pressed={selected}
+      aria-label={`Day ${day.day}: ${day.theme}. Show on the map`}
+      className={`glass glass-lit cursor-pointer rounded-3xl p-5 transition-[border-color,background-color,box-shadow] duration-300 ease-out sm:p-6 ${
         selected ? 'border-sunset-400/60 bg-white/[0.08] shadow-[0_0_0_1px_rgba(255,138,76,.25),0_20px_60px_-20px_rgba(255,94,126,.35)]' : 'hover:border-white/20'
       }`}
     >
       <header className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <div className="text-xs font-semibold tracking-widest text-sunset-400 uppercase">
-            Day {day.day} {day.date && <span className="text-slate-500">· {prettyDate(day.date)}</span>}
+            Day {day.day} {day.date && <span className="text-slate-400">· {prettyDate(day.date)}</span>}
           </div>
           <h3 className="font-display mt-1 text-xl font-bold text-white sm:text-2xl">{day.theme}</h3>
         </div>
@@ -66,18 +76,20 @@ export default function DayCard({ day, index, currency, selected, onSelect }: Pr
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ ...spring, delay: i * 0.05 }}
-              className="relative"
+              className="group/stop relative"
             >
               <span
-                className={`absolute top-0.5 -left-9 grid size-[27px] place-items-center rounded-full text-[11px] font-bold ${
-                  n ? 'bg-linear-to-br from-sunset-400 to-sunset-600 text-night-950' : 'bg-night-800 text-slate-500 ring-1 ring-white/10'
+                className={`absolute top-0.5 -left-9 grid size-[27px] place-items-center rounded-full text-[11px] font-bold transition-transform duration-300 ease-pop group-hover/stop:scale-110 ${
+                  n
+                    ? 'bg-linear-to-br from-sunset-400 to-sunset-600 text-night-950 shadow-[0_0_0_4px_rgba(10,15,36,.9),0_0_14px_rgba(255,110,90,.35)]'
+                    : 'bg-night-800 text-slate-400 shadow-[0_0_0_4px_rgba(10,15,36,.9)] ring-1 ring-white/10'
                 }`}
               >
                 {n ?? '·'}
               </span>
               <div className="flex items-baseline justify-between gap-3">
                 <div className="min-w-0">
-                  <span className="mr-2 text-xs text-slate-500 tabular-nums">{a.time}</span>
+                  <span className="mr-2 text-xs text-slate-400 tabular-nums">{a.time}</span>
                   <span className="font-medium text-slate-100">{a.name}</span>
                 </div>
                 <span className={`shrink-0 text-sm tabular-nums ${a.cost ? 'text-slate-200' : 'text-emerald-300'}`}>
@@ -85,7 +97,7 @@ export default function DayCard({ day, index, currency, selected, onSelect }: Pr
                 </span>
               </div>
               <p className="mt-0.5 text-sm leading-snug text-slate-400">{a.why}</p>
-              <div className="mt-1 flex items-center gap-2 text-[11px] text-slate-500">
+              <div className="mt-1 flex items-center gap-2 text-[11px] text-slate-400">
                 <span className="rounded-full bg-white/5 px-2 py-0.5">{a.type}</span>
                 {onMap && (
                   <span className="flex items-center gap-1">

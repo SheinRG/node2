@@ -33,6 +33,9 @@ export default function BoardingPass({ result }: { result: TripResult }) {
           const r = e.currentTarget.getBoundingClientRect()
           mx.set((e.clientX - r.left) / r.width - 0.5)
           my.set((e.clientY - r.top) / r.height - 0.5)
+          // the sheen follows the pointer
+          e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`)
+          e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`)
         }}
         onMouseLeave={() => {
           mx.set(0)
@@ -42,8 +45,14 @@ export default function BoardingPass({ result }: { result: TripResult }) {
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ type: 'spring', stiffness: 300, damping: 28, delay: 0.4 }}
-        className="relative overflow-hidden rounded-3xl bg-linear-to-br from-[#1b2350] via-[#241a4a] to-[#3a1838] p-5 shadow-[0_30px_80px_-30px_rgba(255,94,126,.5)] ring-1 ring-white/15"
+        className="group relative overflow-hidden rounded-3xl bg-linear-to-br from-[#1b2350] via-[#241a4a] to-[#3a1838] p-5 shadow-[0_30px_80px_-30px_rgba(255,94,126,.5)] ring-1 ring-white/15"
       >
+        {/* soft light that follows the pointer */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          style={{ background: 'radial-gradient(240px circle at var(--mx, 30%) var(--my, 0%), rgba(255,255,255,.1), transparent 65%)' }}
+        />
         <div className="flex items-center justify-between text-[10px] font-semibold tracking-[0.25em] text-sunset-300 uppercase">
           <span>Boarding pass</span>
           <span>TripPilot</span>
@@ -56,7 +65,7 @@ export default function BoardingPass({ result }: { result: TripResult }) {
           </div>
           <div className="flex flex-1 items-center px-3">
             <span className="h-px flex-1 border-t border-dashed border-white/30" />
-            <Plane className="mx-2 size-5 text-sunset-400" />
+            <Plane className="mx-2 size-5 text-sunset-400 transition-transform duration-700 ease-spring group-hover:translate-x-1.5 group-hover:rotate-[8deg]" />
             <span className="h-px flex-1 border-t border-dashed border-white/30" />
           </div>
           <div className="text-right">
@@ -75,7 +84,7 @@ export default function BoardingPass({ result }: { result: TripResult }) {
             ['Gate', `TP-${result.run_id.slice(-4).toUpperCase()}`],
           ].map(([k, v]) => (
             <div key={k}>
-              <dt className="text-[10px] tracking-wider text-slate-500 uppercase">{k}</dt>
+              <dt className="text-[10px] tracking-wider text-slate-400 uppercase">{k}</dt>
               <dd className="font-semibold text-slate-100">{v}</dd>
             </div>
           ))}
@@ -89,7 +98,7 @@ export default function BoardingPass({ result }: { result: TripResult }) {
 
         <div className="flex items-end justify-between gap-4">
           <Barcode seed={result.run_id} />
-          <div className="text-right text-[10px] text-slate-500">
+          <div className="text-right text-[10px] text-slate-400">
             {result.stats.tool_calls} tool calls
             <br />
             {result.stats.duration_s}s planning

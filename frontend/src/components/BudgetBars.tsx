@@ -3,7 +3,7 @@ import { motion } from 'motion/react'
 import { Info } from 'lucide-react'
 import type { TripResult } from '../api'
 import { BUDGET_COLORS, money } from '../lib/format'
-import { spring } from '../lib/motion'
+import { easeOutExpo } from '../lib/motion'
 import AnimatedNumber from './AnimatedNumber'
 
 export default function BudgetBars({ budget }: { budget: TripResult['budget'] }) {
@@ -27,7 +27,7 @@ export default function BudgetBars({ budget }: { budget: TripResult['budget'] })
           <div className={`text-sm font-semibold ${within ? 'text-emerald-300' : 'text-rose-300'}`}>
             {within ? `${money((budget.limit ?? 0) - total, budget.currency)} to spare` : `Over by ${money(total - (budget.limit ?? 0), budget.currency)}`}
           </div>
-          <div className="text-xs text-slate-500">limit {money(budget.limit, budget.currency)}</div>
+          <div className="text-xs text-slate-400">limit {money(budget.limit, budget.currency)}</div>
         </div>
       </div>
 
@@ -49,14 +49,14 @@ export default function BudgetBars({ budget }: { budget: TripResult['budget'] })
                   initial={{ scaleX: 0 }}
                   whileInView={{ scaleX: share }}
                   viewport={{ once: true }}
-                  transition={{ ...spring, delay: 0.2 + i * 0.08 }}
+                  transition={{ duration: 0.9, ease: easeOutExpo, delay: 0.2 + i * 0.08 }}
                 />
               </div>
             </li>
           )
         })}
       </ul>
-      <p className="mt-4 flex items-center gap-1.5 text-[11px] text-slate-500">
+      <p className="mt-4 flex items-center gap-1.5 text-[11px] text-slate-400">
         <Info className="size-3" /> Costs are estimates by the LLM, not live prices. The total is computed by the calculator tool.
       </p>
     </div>

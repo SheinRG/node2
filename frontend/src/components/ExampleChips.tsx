@@ -24,7 +24,7 @@ export default function ExampleChips({ onPick }: { onPick: (text: string) => voi
           }}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="glass rounded-full px-4 py-2 text-sm text-slate-300 transition-colors hover:border-sunset-400/50 hover:text-white"
+          className="glass rounded-full px-4 py-2 text-sm text-slate-300 transition-[color,border-color,box-shadow] duration-200 hover:border-sunset-400/50 hover:text-white hover:shadow-[0_8px_24px_-10px_rgba(255,138,76,.6)]"
         >
           {ex.label}
         </motion.button>

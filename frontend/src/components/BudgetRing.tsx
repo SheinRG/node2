@@ -79,7 +79,7 @@ export default function BudgetRing({ budgets, limit, currency, revising }: Props
             <AnimatedNumber
               value={ratio * 100}
               format={(v) => `${Math.round(v)}%`}
-              className={`font-display text-3xl font-extrabold ${over ? 'text-rose-300' : 'text-white'}`}
+              className={`font-display font-extrabold transition-colors duration-300 ${ratio >= 0.995 ? 'text-2xl' : 'text-3xl'} ${over ? 'text-rose-300' : 'text-white'}`}
             />
             <div className="text-[11px] tracking-wide text-slate-400 uppercase">of budget</div>
           </div>
@@ -91,11 +91,12 @@ export default function BudgetRing({ budgets, limit, currency, revising }: Props
         <div className="font-display text-xl font-bold text-white">
           <AnimatedNumber value={total} format={(v) => money(v, currency)} />
         </div>
-        <div className="text-xs text-slate-500">limit {money(cap || null, currency)}</div>
+        <div className="text-xs text-slate-400">limit {money(cap || null, currency)}</div>
 
         <AnimatePresence mode="wait">
           <motion.div
             key={revising ? 'revising' : over ? 'over' : latest ? 'ok' : 'wait'}
+            role="status"
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
@@ -122,7 +123,7 @@ export default function BudgetRing({ budgets, limit, currency, revising }: Props
         </AnimatePresence>
 
         {budgets.length > 1 && (
-          <div className="flex flex-wrap items-center gap-1 pt-1 text-[11px] text-slate-500">
+          <div className="flex flex-wrap items-center gap-1 pt-1 text-[11px] text-slate-400">
             {budgets.map((b, i) => (
               <span key={i} className={b.within ? 'text-emerald-300' : 'text-rose-300'}>
                 {i > 0 && <span className="mx-1 text-slate-600">→</span>}
