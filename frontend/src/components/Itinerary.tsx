@@ -5,7 +5,7 @@ import { AlertTriangle, ArrowRight, Download, Info, RefreshCw } from 'lucide-rea
 import { useMemo, useState } from 'react'
 import type { TripResult } from '../api'
 import { money, stopNumbers } from '../lib/format'
-import { fade, riseIn, spring } from '../lib/motion'
+import { fade, press, riseIn, spring, trackPointer } from '../lib/motion'
 import BoardingPass from './BoardingPass'
 import BudgetBars from './BudgetBars'
 import DayCard from './DayCard'
@@ -122,7 +122,8 @@ export default function Itinerary({ result }: { result: TripResult }) {
               <button
                 key={d.day}
                 onClick={() => setSelected(i)}
-                className="relative shrink-0 rounded-xl px-3 py-1.5 text-sm text-slate-300"
+                aria-pressed={i === selected}
+                className={`relative shrink-0 rounded-xl px-3 py-1.5 text-sm transition-colors duration-200 ${i === selected ? 'text-white' : 'text-slate-400 hover:text-slate-200'}`}
               >
                 {i === selected && (
                   <motion.span layoutId="day-pill" transition={spring} className="absolute inset-0 rounded-xl bg-white/10 ring-1 ring-sunset-400/40" />
@@ -181,7 +182,7 @@ export default function Itinerary({ result }: { result: TripResult }) {
                           {c.after}
                         </span>
                       </div>
-                      <p className="mt-1 pl-1 text-[11px] text-slate-500">{c.reason}</p>
+                      <p className="mt-1 pl-1 text-[11px] text-slate-400">{c.reason}</p>
                     </motion.li>
                   ))}
                 </ul>
@@ -193,14 +194,16 @@ export default function Itinerary({ result }: { result: TripResult }) {
         <BoardingPass result={result} />
 
         <motion.button
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.96 }}
+          whileHover={{ y: -2 }}
+          whileTap={{ scale: 0.97 }}
+          transition={press}
+          onPointerMove={trackPointer}
           onClick={() => downloadJson(result)}
-          className="glass flex w-full items-center justify-center gap-2 rounded-2xl py-3 text-sm font-semibold text-white hover:border-sunset-400/50"
+          className="group glass glass-lit flex w-full items-center justify-center gap-2 rounded-2xl py-3 text-sm font-semibold text-white transition-[border-color,box-shadow] duration-300 hover:border-sunset-400/50 hover:shadow-[0_12px_32px_-14px_rgba(255,110,90,.6)]"
         >
-          <Download className="size-4" /> Download JSON
+          <Download className="size-4 transition-transform duration-300 ease-spring group-hover:translate-y-0.5" /> Download JSON
         </motion.button>
-        <p className="text-center text-[11px] text-slate-600">
+        <p className="text-center text-[11px] text-slate-400">
           {result.stats.llm_calls} LLM calls · {result.stats.tokens.toLocaleString()} tokens · {result.stats.tool_calls} tool calls ·{' '}
           {result.stats.recoveries} recoveries · {result.stats.json_repairs} JSON repairs · {result.stats.models.join(', ')}
         </p>

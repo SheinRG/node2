@@ -49,7 +49,7 @@ const TONES: Record<Tone, { card: string; icon: string }> = {
   info: { card: 'border-white/10 bg-white/[0.04]', icon: 'bg-sky-400/15 text-sky-300' },
   warn: { card: 'border-amber-400/30 bg-amber-400/[0.07]', icon: 'bg-amber-400/20 text-amber-300' },
   bad: { card: 'border-rose-500/35 bg-rose-500/[0.08]', icon: 'bg-rose-500/20 text-rose-300' },
-  muted: { card: 'border-transparent bg-transparent', icon: 'text-slate-500' },
+  muted: { card: 'border-transparent bg-transparent', icon: 'text-slate-400' },
 }
 
 export default function ActivityFeed({ events }: { events: AgentEvent[] }) {
@@ -62,7 +62,7 @@ export default function ActivityFeed({ events }: { events: AgentEvent[] }) {
     <div className="flex h-full flex-col gap-3">
       <div className="flex items-baseline justify-between">
         <h2 className="font-display text-lg font-bold text-white">Agent log</h2>
-        <span className="text-xs text-slate-500">{events.length} events</span>
+        <span className="text-xs text-slate-400 tabular-nums">{events.length} events</span>
       </div>
       <ul className="scroll-thin -mr-2 flex-1 space-y-2 overflow-y-auto pr-2">
         <AnimatePresence initial={false}>
@@ -74,7 +74,7 @@ export default function ActivityFeed({ events }: { events: AgentEvent[] }) {
                 variants={slideIn}
                 initial="hidden"
                 animate="show"
-                className="flex items-center gap-2 px-2 text-[11px] text-slate-500"
+                className="flex items-center gap-2 px-2 text-[11px] text-slate-400"
               >
                 <Icon className="size-3" />
                 <span className="truncate">{e.message}</span>
@@ -86,7 +86,7 @@ export default function ActivityFeed({ events }: { events: AgentEvent[] }) {
                 variants={slideIn}
                 initial="hidden"
                 animate={tone === 'bad' ? 'shake' : 'show'}
-                className={`flex gap-3 rounded-2xl border p-3 ${TONES[tone].card}`}
+                className={`flex gap-3 rounded-2xl border p-3 transition-colors duration-200 hover:border-white/20 ${TONES[tone].card}`}
               >
                 <span className={`grid size-8 shrink-0 place-items-center rounded-xl ${TONES[tone].icon}`}>
                   <Icon className="size-4" />
@@ -94,7 +94,7 @@ export default function ActivityFeed({ events }: { events: AgentEvent[] }) {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline justify-between gap-2">
                     <span className="truncate text-sm font-semibold text-slate-100">{title}</span>
-                    <span className="shrink-0 text-[10px] text-slate-500 tabular-nums">{shortTime(e.timestamp)}</span>
+                    <span className="shrink-0 text-[10px] text-slate-400 tabular-nums">{shortTime(e.timestamp)}</span>
                   </div>
                   <p className="mt-0.5 text-xs leading-snug break-words text-slate-400">{e.message}</p>
                   {e.type === 'revised' && (
@@ -107,7 +107,7 @@ export default function ActivityFeed({ events }: { events: AgentEvent[] }) {
                         </li>
                       ))}
                       {e.data.changes.length > 4 && (
-                        <li className="text-[11px] text-slate-500">+{e.data.changes.length - 4} more</li>
+                        <li className="text-[11px] text-slate-400">+{e.data.changes.length - 4} more</li>
                       )}
                     </ul>
                   )}

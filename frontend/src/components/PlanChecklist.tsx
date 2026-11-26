@@ -74,7 +74,7 @@ function StatusIcon({ status }: { status: StepStatus }) {
 }
 
 const LABEL_TONE: Record<StepStatus, string> = {
-  waiting: 'text-slate-500',
+  waiting: 'text-slate-400',
   running: 'text-white',
   retrying: 'text-amber-200',
   done: 'text-slate-200',
@@ -148,7 +148,7 @@ export default function PlanChecklist({ items, trip, approach, phaseLabel }: Pro
                 initial="hidden"
                 animate={bad ? ['show', 'shake'] : 'show'}
                 exit={{ opacity: 0 }}
-                className={`flex gap-3 rounded-2xl px-3 py-2.5 transition-colors ${
+                className={`flex gap-3 rounded-2xl px-3 py-2.5 transition-colors duration-300 ${
                   item.status === 'running' || item.status === 'retrying' ? 'bg-white/[0.06]' : ''
                 } ${bad ? 'bg-rose-500/[0.07]' : ''}`}
               >
@@ -158,7 +158,7 @@ export default function PlanChecklist({ items, trip, approach, phaseLabel }: Pro
                     <Icon className="size-3.5 shrink-0 opacity-60" />
                     <span className="truncate">{item.label}</span>
                   </div>
-                  {item.why && <p className="mt-0.5 text-xs leading-snug text-slate-500">{item.why}</p>}
+                  {item.why && <p className="mt-0.5 text-xs leading-snug text-slate-400">{item.why}</p>}
                   <AnimatePresence>
                     {item.note && (
                       <motion.p

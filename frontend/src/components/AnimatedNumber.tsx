@@ -1,6 +1,7 @@
 // A number that counts up (or down) to its new value.
 import { animate, motion, useMotionValue, useTransform } from 'motion/react'
 import { useEffect } from 'react'
+import { easeOutExpo } from '../lib/motion'
 
 type Props = { value: number; format: (n: number) => string; duration?: number; className?: string }
 
@@ -9,9 +10,13 @@ export default function AnimatedNumber({ value, format, duration = 1.1, classNam
   const text = useTransform(mv, (v) => format(v))
 
   useEffect(() => {
-    const controls = animate(mv, value, { duration, ease: [0.16, 1, 0.3, 1] })
+    const controls = animate(mv, value, { duration, ease: easeOutExpo })
     return () => controls.stop()
   }, [mv, value, duration])
 
-  return <motion.span className={className}>{text}</motion.span>
+  return (
+    <motion.span className={className} aria-label={format(value)}>
+      {text}
+    </motion.span>
+  )
 }

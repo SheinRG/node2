@@ -1,10 +1,15 @@
 // Shared motion settings. Rules: animate only transform, opacity and SVG pathLength;
 // springs for movement, short ease-outs for fades; background loops stay slow.
 import type { Transition, Variants } from 'motion/react'
+import type React from 'react'
 
 export const spring: Transition = { type: 'spring', stiffness: 300, damping: 28 }
 export const softSpring: Transition = { type: 'spring', stiffness: 80, damping: 18 }
 export const fade: Transition = { duration: 0.2, ease: 'easeOut' }
+/** The house curve for entrances and counters; same as --ease-out-expo in index.css. */
+export const easeOutExpo = [0.16, 1, 0.3, 1] as const
+/** Snappy press feedback for buttons and chips. */
+export const press: Transition = { type: 'spring', stiffness: 500, damping: 15 }
 
 /** Rise into place. Pass `custom={index}` to stagger a list. */
 export const riseIn: Variants = {
@@ -32,3 +37,10 @@ export const stagger = (gap = 0.08, delay = 0): Variants => ({
   hidden: {},
   show: { transition: { staggerChildren: gap, delayChildren: delay } },
 })
+
+/** Sets --mx / --my on the element under the pointer, for the `glass-lit` light. */
+export function trackPointer(e: React.PointerEvent<HTMLElement>) {
+  const r = e.currentTarget.getBoundingClientRect()
+  e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`)
+  e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`)
+}

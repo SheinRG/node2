@@ -123,7 +123,7 @@ export default function Hero({ onSubmit }: Props) {
       <motion.div layoutId="goal-card" className="group relative w-full max-w-2xl rounded-3xl">
         {/* glowing focus ring */}
         <div className="pointer-events-none absolute -inset-0.5 rounded-3xl bg-linear-to-r from-sunset-400 via-sunset-600 to-violet-500 opacity-0 blur-md transition-opacity duration-300 group-focus-within:opacity-60" />
-        <div className="glass relative rounded-3xl bg-night-900/70 p-3 text-left">
+        <div className="glass relative rounded-3xl bg-night-900/70 p-3 text-left transition-[border-color] duration-300 group-focus-within:border-sunset-400/40">
           <label htmlFor="goal" className="sr-only">
             Your trip goal
           </label>
@@ -140,7 +140,7 @@ export default function Hero({ onSubmit }: Props) {
             rows={3}
             maxLength={500}
             placeholder="e.g. 3 days in Jaipur for 2 people under ₹25,000. We love food and history."
-            className="w-full resize-none bg-transparent px-3 py-2 text-base text-white placeholder:text-slate-500 focus:outline-none sm:text-lg"
+            className="w-full resize-none bg-transparent px-3 py-2 text-base text-white caret-sunset-400 placeholder:text-slate-500 focus:outline-none sm:text-lg"
           />
           <div className="flex flex-col gap-3 border-t border-white/10 px-1 pt-3 sm:flex-row sm:items-center sm:justify-between">
             <label className="flex items-center gap-2 text-xs text-slate-400">
@@ -149,7 +149,7 @@ export default function Hero({ onSubmit }: Props) {
               <select
                 value={failure ?? ''}
                 onChange={(e) => setFailure((e.target.value || null) as FailureMode)}
-                className="rounded-lg border border-white/10 bg-night-800 px-2 py-1 text-xs text-slate-200 focus:border-sunset-400 focus:outline-none"
+                className="cursor-pointer rounded-lg border border-white/10 bg-night-800 px-2 py-1 text-xs text-slate-200 transition-colors duration-200 hover:border-white/20 focus:border-sunset-400 focus:outline-none"
               >
                 <option value="">None</option>
                 <option value="weather_down">Weather API times out</option>
@@ -157,6 +157,10 @@ export default function Hero({ onSubmit }: Props) {
               </select>
             </label>
 
+            <div className="flex items-center gap-3 self-end sm:self-auto">
+            <span className={`text-[11px] tabular-nums transition-colors duration-200 ${goal.length > 450 ? 'text-amber-200' : 'text-slate-400'}`}>
+              {goal.length} / 500
+            </span>
             <motion.button
               type="button"
               onClick={submit}
@@ -169,15 +173,28 @@ export default function Hero({ onSubmit }: Props) {
               {/* shimmer sweep */}
               <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-full -skew-x-12 bg-linear-to-r from-transparent via-white/70 to-transparent transition-transform duration-700 ease-out group-hover/btn:translate-x-[350%]" />
               <span className="relative flex items-center justify-center gap-2">
-                Plan my trip <ArrowRight className="size-4" />
+                Plan my trip <ArrowRight className="size-4 transition-transform duration-300 ease-spring group-hover/btn:translate-x-0.5" />
               </span>
             </motion.button>
+            </div>
           </div>
         </div>
       </motion.div>
 
       <ExampleChips onPick={typeIn} />
-      <p className="text-xs text-slate-600">Ctrl + Enter to start · all costs are LLM estimates</p>
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5, delay: 1.4 }}
+        className="flex flex-wrap items-center justify-center gap-1.5 text-xs text-slate-400"
+      >
+        <kbd className="rounded-md bg-white/10 px-1.5 py-0.5 font-sans text-[10px] font-medium text-slate-200 shadow-[inset_0_-1px_0_rgba(255,255,255,.1)]">Ctrl</kbd>
+        <span>+</span>
+        <kbd className="rounded-md bg-white/10 px-1.5 py-0.5 font-sans text-[10px] font-medium text-slate-200 shadow-[inset_0_-1px_0_rgba(255,255,255,.1)]">Enter</kbd>
+        <span>to start</span>
+        <span className="text-slate-500">·</span>
+        <span>all costs are LLM estimates</span>
+      </motion.p>
     </section>
   )
 }
